@@ -28,7 +28,16 @@ footer{margin-top:auto;padding:28px clamp(18px,4vw,48px);font-size:13px;color:va
 [data-view=home] #home{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:8px 18px 5vh}
 h1{font-weight:500;font-size:clamp(31px,4.6vw,50px);line-height:1.08;letter-spacing:-.03em;margin:0;text-align:center;text-wrap:balance}
 .lead{margin:14px 0 clamp(26px,4vh,42px);font-size:18px;color:var(--soft);text-align:center;text-wrap:balance}
-#form{width:min(620px,100%)}
+#form{width:min(620px,100%);position:relative}
+/* margin notes: beside the sheet on a wide screen; on a small screen only the topic note, as one line */
+.note{margin:22px 0 0;text-align:center;text-wrap:balance;font:16px/1.4 var(--serif);color:var(--soft)}.note svg,.note.left{display:none}
+@media(min-width:1180px){
+ .note,.note.left{display:block;position:absolute;top:34px;margin:0;width:186px;font-size:18px;line-height:1.35}
+ .left{right:calc(100% + 40px);text-align:right;rotate:-2.5deg}.right{left:calc(100% + 40px);top:58px;text-align:left;rotate:2deg}.note.left{width:216px}
+ .note::before{content:"";position:absolute;inset:-34px -30px;z-index:-1;background:var(--bg);opacity:.88;filter:blur(16px);border-radius:40px}   /* the flying pages fade behind the words */
+ .note svg{display:block;width:88px;margin-top:8px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .left svg{margin-left:auto;margin-right:-22px}.right svg{margin-left:-22px}
+}
 #sheet{background:var(--paper);border-radius:3px;padding:28px 28px 20px;box-shadow:0 1px 1px #4a3f2c14,0 14px 34px -12px #4a3f2c38;transition:transform .35s,box-shadow .35s}
 #sheet.over{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 2px 2px #4a3f2c14,0 30px 50px -16px #4a3f2c55}
 #text{display:block;width:100%;border:0;background:none;resize:none;outline:0;padding:0;font:21px/1.45 var(--serif);min-height:58px;max-height:38vh;field-sizing:content}
@@ -50,7 +59,7 @@ h1{font-weight:500;font-size:clamp(31px,4.6vw,50px);line-height:1.08;letter-spac
 .keep{display:flex;align-items:center;gap:7px;padding-bottom:9px;cursor:pointer}.keep input{accent-color:var(--ink);width:16px;height:16px;margin:0}
 #err{color:var(--contradicts);text-align:center;margin:18px 0 0;min-height:1.5em}
 .examples{margin:8px 0 0;color:var(--soft);font-size:15px}.examples button{color:var(--ink);text-decoration:underline;text-decoration-color:#a9a294;text-underline-offset:3px;margin-left:8px}
-.leaving h1,.leaving .lead,.leaving .keys,.leaving .examples,.leaving #err,body:has(.leaving) footer{opacity:0;transition:opacity .35s}
+.leaving h1,.leaving .lead,.leaving .keys,.leaving .note,.leaving .examples,.leaving #err,body:has(.leaving) footer{opacity:0;transition:opacity .35s}
 .leaving #sheet{opacity:0;transform:scale(.94);transition:opacity .3s,transform .4s}
 
 [data-view=work] #work{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:0 18px;text-align:center;animation:in .8s .5s both}
