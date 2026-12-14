@@ -1,0 +1,2365 @@
+{
+ "version": 5,
+ "created": "2026-12-14T11:01:13.241Z",
+ "mode": "text",
+ "target": {
+  "title": "Chain-of-thought: reasoning gains and faithful steps",
+  "arxiv": null,
+  "chars": 164,
+  "text": "Chain-of-thought prompting makes large language models better at reasoning in general, and the steps they write down show how the model actually reached its answer."
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "reading": "\"in general\" is read as across a broad range of tasks, not just math or symbolic problems, since the author contrasts it with nothing specific.",
+   "queries": [
+    "chain-of-thought helps mainly math symbolic reasoning",
+    "chain-of-thought can reduce performance",
+    "reasoning or reciting counterfactual tasks language models",
+    "does chain-of-thought prompting improve reasoning broadly"
+   ],
+   "from": "text",
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9983786344528198,
+    "own_result": 0.0008871162426657975,
+    "detail": 0.000734261586330831
+   },
+   "orig_id": "C1"
+  },
+  {
+   "id": "C2",
+   "claim": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "quote": "the steps they write down show how the model actually reached its answer",
+   "reading": "\"show how the model actually reached its answer\" is read as faithfulness, meaning the written steps reflect the true causes of the output rather than a plausible post-hoc rationalization.",
+   "queries": [
+    "language models don't always say what they think",
+    "measuring faithfulness in chain-of-thought reasoning",
+    "unreliability of explanations in few-shot prompting",
+    "chain-of-thought unfaithful explanations biased answers"
+   ],
+   "from": "text",
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9898210763931274,
+    "own_result": 0.002335434081032872,
+    "detail": 0.0078434394672513
+   },
+   "orig_id": "C2"
+  }
+ ],
+ "claims_skipped": [],
+ "known": [
+  {
+   "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+   "year": 2023,
+   "arxiv": "2305.04388",
+   "claim_id": "C2",
+   "note": "CoT explanations often rationalize biased answers and rarely reveal the actual cause."
+  },
+  {
+   "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+   "year": 2023,
+   "arxiv": "2307.13702",
+   "claim_id": "C2",
+   "note": "Adding mistakes or truncating CoT often barely changes model answers, showing unfaithfulness."
+  },
+  {
+   "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+   "year": 2024,
+   "arxiv": "2409.12183",
+   "claim_id": "C1",
+   "note": "Meta-analysis finds CoT gains concentrate in math and symbolic tasks, not reasoning in general."
+  },
+  {
+   "title": "Mind Your Step (by Step): Chain-of-Thought Can Reduce Performance on Tasks Where Thinkers Underperform Non-Thinkers",
+   "year": 2024,
+   "arxiv": "2410.21333",
+   "claim_id": "C1",
+   "note": "CoT lowers accuracy on several tasks such as implicit statistical learning and face recognition."
+  },
+  {
+   "title": "The Unreliability of Explanations in Few-shot Prompting for Textual Reasoning",
+   "year": 2022,
+   "arxiv": "2205.03401",
+   "claim_id": "C2",
+   "note": "Rationales are often unfaithful and can mislead when used to judge prediction correctness."
+  }
+ ],
+ "known_unread": [],
+ "engine": "OpenAlex",
+ "queries": [
+  "chain-of-thought helps mainly math symbolic reasoning",
+  "chain-of-thought can reduce performance",
+  "reasoning or reciting counterfactual tasks language models",
+  "does chain-of-thought prompting improve reasoning broadly",
+  "language models don't always say what they think",
+  "measuring faithfulness in chain-of-thought reasoning",
+  "unreliability of explanations in few-shot prompting",
+  "chain-of-thought unfaithful explanations biased answers"
+ ],
+ "papers": [
+  {
+   "label": "P1",
+   "score": 2.8200000000000003,
+   "hits": 3,
+   "source": "both",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2305.04388",
+   "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+   "year": 2023
+  },
+  {
+   "label": "P2",
+   "score": 3.7,
+   "hits": 4,
+   "source": "both",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2307.13702",
+   "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+   "year": 2023
+  },
+  {
+   "label": "P3",
+   "score": 1.7,
+   "hits": 2,
+   "source": "both",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2409.12183",
+   "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+   "year": 2025
+  },
+  {
+   "label": "P4",
+   "score": 1,
+   "hits": 1,
+   "source": "both",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.21333",
+   "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+   "year": 2025
+  },
+  {
+   "label": "P5",
+   "score": 1,
+   "hits": 1,
+   "source": "both",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2205.03401",
+   "title": "The Unreliability of Explanations in Few-Shot Prompting for Textual Reasoning",
+   "year": 2022
+  },
+  {
+   "label": "P6",
+   "score": 1.78,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2211.12588",
+   "title": "Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks",
+   "year": 2023
+  },
+  {
+   "label": "P7",
+   "score": 3.02,
+   "hits": 4,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2503.08679",
+   "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+   "year": 2026
+  },
+  {
+   "label": "P8",
+   "score": 1.8599999999999999,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2503.09567",
+   "title": "Towards reasoning era: a survey of long chain-of-thought for reasoning large language models",
+   "year": 2026
+  },
+  {
+   "label": "P9",
+   "score": 2.7,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2301.13379",
+   "title": "Faithful Chain-of-Thought Reasoning",
+   "year": 2023
+  },
+  {
+   "label": "P10",
+   "score": 1.56,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2502.09601",
+   "title": "CoT-Valve: Length-Compressible Chain-of-Thought Tuning",
+   "year": 2025
+  },
+  {
+   "label": "P11",
+   "score": 3.04,
+   "hits": 5,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2502.14829",
+   "title": "Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps",
+   "year": 2025
+  },
+  {
+   "label": "P12",
+   "score": 1.5,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2209.09513",
+   "title": "Learn to Explain: Multimodal Reasoning Via Thought Chains for Science Question Answering",
+   "year": 2022
+  },
+  {
+   "label": "P13",
+   "score": 1.56,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2402.13950",
+   "title": "Making Reasoning Matter: Measuring and Improving Faithfulness of Chain-of-Thought Reasoning",
+   "year": 2024
+  },
+  {
+   "label": "P14",
+   "score": 1.42,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2406.09136",
+   "title": "Chain of Preference Optimization: Improving Chain-of-Thought Reasoning in LLMs",
+   "year": 2024
+  },
+  {
+   "label": "P15",
+   "score": 1.98,
+   "hits": 4,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2405.18357",
+   "title": "Faithful Logical Reasoning via Symbolic Chain-of-Thought",
+   "year": 2024
+  },
+  {
+   "label": "P16",
+   "score": 1.26,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2502.12134",
+   "title": "SoftCoT: Soft Chain-of-Thought for Efficient Reasoning with LLMs",
+   "year": 2025
+  },
+  {
+   "label": "P17",
+   "score": 1.3199999999999998,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2512.23032",
+   "title": "Is Chain-of-Thought Really Not Explainability? Chain-of-Thought Can Be Faithful without Hint Verbalization",
+   "year": 2026
+  },
+  {
+   "label": "P18",
+   "score": 1.26,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.23856",
+   "title": "Can Language Models Perform Robust Reasoning in Chain-of-thought Prompting with Noisy Rationales?",
+   "year": 2024
+  },
+  {
+   "label": "P19",
+   "score": 1.42,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2510.04040",
+   "title": "FaithCoT-Bench: Benchmarking Instance-Level Faithfulness of Chain-of-Thought Reasoning",
+   "year": 2026
+  },
+  {
+   "label": "P20",
+   "score": 1.8599999999999999,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2309.04461",
+   "title": "Measuring and Improving Chain-of-Thought Reasoning in Vision-Language Models",
+   "year": 2024
+  },
+  {
+   "label": "P21",
+   "score": 1.1,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2406.10625",
+   "title": "On the Hardness of Faithful Chain-of-Thought Reasoning in Large Language Models",
+   "year": 2024
+  },
+  {
+   "label": "P22",
+   "score": 1.22,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2309.15402",
+   "title": "Navigate through Enigmatic Labyrinth A Survey of Chain of Thought Reasoning: Advances, Frontiers and Future",
+   "year": 2024
+  },
+  {
+   "label": "P23",
+   "score": 1.08,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2405.15092",
+   "title": "Dissociation of Faithful and Unfaithful Reasoning in LLMs",
+   "year": 2024
+  },
+  {
+   "label": "P24",
+   "score": 1.1600000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2505.19756",
+   "title": "Efficient Reasoning via Chain of Unconscious Thought",
+   "year": 2025
+  },
+  {
+   "label": "P25",
+   "score": 1.06,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2510.27378",
+   "title": "Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity",
+   "year": 2025
+  },
+  {
+   "label": "P26",
+   "score": 1.1,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2402.12875",
+   "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems",
+   "year": 2024
+  },
+  {
+   "label": "P27",
+   "score": 2.04,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2402.10200",
+   "title": "Chain-of-Thought Reasoning Without Prompting",
+   "year": 2024
+  },
+  {
+   "label": "P28",
+   "score": 1.04,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2506.09853",
+   "title": "Causal Sufficiency and Necessity Improves Chain-of-Thought Reasoning",
+   "year": 2025
+  },
+  {
+   "label": "P29",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2505.05410",
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "year": 2025
+  },
+  {
+   "label": "P30",
+   "score": 1.12,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2508.01191",
+   "title": "Is Chain-of-Thought Reasoning of LLMs a Mirage? A Data Distribution Lens",
+   "year": 2026
+  },
+  {
+   "label": "P31",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2211.08358",
+   "title": "MEAL: Stable and Active Learning for Few-Shot Prompting",
+   "year": 2023
+  },
+  {
+   "label": "P32",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2307.02477",
+   "title": "Reasoning or Reciting? Exploring the Capabilities and Limitations of Language Models Through Counterfactual Tasks",
+   "year": 2024
+  },
+  {
+   "label": "P33",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2402.14897",
+   "title": "Chain-of-Thought Unfaithfulness as Disguised Accuracy",
+   "year": 2024
+  },
+  {
+   "label": "P34",
+   "score": 1.26,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2201.11903",
+   "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "year": 2022
+  },
+  {
+   "label": "P35",
+   "score": 0.9600000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2602.11201",
+   "title": "Mechanistic Evidence for Faithfulness Decay in Chain-of-Thought Reasoning",
+   "year": 2026
+  },
+  {
+   "label": "P36",
+   "score": 0.9800000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2407.08693",
+   "title": "Robotic Control via Embodied Chain-of-Thought Reasoning",
+   "year": 2025
+  },
+  {
+   "label": "P37",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2210.08726",
+   "title": "RARR: Researching and Revising What Language Models Say, Using Language Models",
+   "year": 2023
+  },
+  {
+   "label": "P38",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2506.02515",
+   "title": "FinChain: A Symbolic Benchmark for Verifiable Chain-of-Thought Financial Reasoning",
+   "year": 2026
+  },
+  {
+   "label": "P39",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2511.13907",
+   "title": "SQL-to-Text Generation with Weighted-AST Few-Shot Prompting",
+   "year": 2026
+  },
+  {
+   "label": "P40",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.03767",
+   "title": "Reasoning Elicitation in Language Models via Counterfactual Feedback",
+   "year": 2025
+  },
+  {
+   "label": "P41",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2406.08391",
+   "title": "Large Language Models Must Be Taught to Know What They Don’t Know",
+   "year": 2024
+  },
+  {
+   "label": "P42",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2412.04857",
+   "title": "Neuro-Symbolic Data Generation for Math Reasoning",
+   "year": 2024
+  },
+  {
+   "label": "P43",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2603.22816",
+   "title": "Measuring and curing reasoning rigidity: from decorative chain-of-thought to genuine faithfulness",
+   "year": 2026
+  },
+  {
+   "label": "P44",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2502.12067",
+   "title": "TokenSkip: Controllable Chain-of-Thought Compression in LLMs",
+   "year": 2025
+  },
+  {
+   "label": "P45",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2306.08042",
+   "title": "FLamE: Few-shot Learning from Natural Language Explanations",
+   "year": 2023
+  },
+  {
+   "label": "P46",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2404.13070",
+   "title": "Evidence from counterfactual tasks supports emergent analogical reasoning in large language models",
+   "year": 2025
+  },
+  {
+   "label": "P47",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2202.03286",
+   "title": "Red Teaming Language Models with Language Models",
+   "year": 2022
+  },
+  {
+   "label": "P48",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2305.11255",
+   "title": "Reasoning Implicit Sentiment with Chain-of-Thought Prompting",
+   "year": 2023
+  },
+  {
+   "label": "P49",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2601.04157",
+   "title": "FLEx: Language Modeling with Few-shot Language Explanations",
+   "year": 2026
+  },
+  {
+   "label": "P50",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2310.07923",
+   "title": "The Expressive Power of Transformers with Chain of Thought",
+   "year": 2024
+  },
+  {
+   "label": "P51",
+   "score": 1.76,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2611.31271",
+   "title": "Chain-of-Thought Is Not Explainability",
+   "year": 2026
+  },
+  {
+   "label": "P52",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2310.06627",
+   "title": "What If the TV Was Off? Examining Counterfactual Reasoning Abilities of Multi-modal Language Models",
+   "year": 2023
+  },
+  {
+   "label": "P53",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2310.02226",
+   "title": "Think before you speak: Training Language Models With Pause Tokens",
+   "year": 2024
+  },
+  {
+   "label": "P54",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2302.00923",
+   "title": "Multimodal Chain-of-Thought Reasoning in Language Models",
+   "year": 2024
+  },
+  {
+   "label": "P55",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2205.11822",
+   "title": "Maieutic Prompting: Logically Consistent Reasoning with Recursive Explanations",
+   "year": 2022
+  },
+  {
+   "label": "P56",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2309.17167",
+   "title": "DyVal: Dynamic Evaluation of Large Language Models for Reasoning Tasks",
+   "year": 2024
+  },
+  {
+   "label": "P57",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2604.10693",
+   "title": "FACT-E: Causality-Inspired Evaluation for Trustworthy Chain-of-Thought Reasoning",
+   "year": 2026
+  },
+  {
+   "label": "P58",
+   "score": 0.9,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2210.03493",
+   "title": "Automatic Chain of Thought Prompting in Large Language Models",
+   "year": 2023
+  },
+  {
+   "label": "P59",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2404.15758",
+   "title": "Let's Think Dot by Dot: Hidden Computation in Transformer Language Models",
+   "year": 2024
+  },
+  {
+   "label": "P60",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2302.12822",
+   "title": "Automatic Prompt Augmentation and Selection with Chain-of-Thought from Labeled Data",
+   "year": 2023
+  },
+  {
+   "label": "P61",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2605.24286",
+   "title": "Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning",
+   "year": 2026
+  },
+  {
+   "label": "P62",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.06526",
+   "title": "KOR-Bench: Benchmarking Language Models on Knowledge-Orthogonal Reasoning Tasks",
+   "year": 2025
+  },
+  {
+   "label": "P63",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2307.15189",
+   "title": "Med-Flamingo: a Multimodal Medical Few-shot Learner",
+   "year": 2023
+  },
+  {
+   "label": "P64",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2304.13911",
+   "title": "Federated Prompting and Chain-of-Thought Reasoning for Improving LLMs Answering",
+   "year": 2023
+  },
+  {
+   "label": "P65",
+   "score": 1.06,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2601.14691",
+   "title": "Gaming the Judge: How Unfaithful Chain-of-Thought Can Undermine Agent Evaluation",
+   "year": 2026
+  },
+  {
+   "label": "P66",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2305.02317",
+   "title": "Visual Chain of Thought: Bridging Logical Gaps with Multimodal Infillings",
+   "year": 2023
+  },
+  {
+   "label": "P67",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2402.11349",
+   "title": "Language Models Don’t Learn the Physical Manifestation of Language",
+   "year": 2024
+  },
+  {
+   "label": "P68",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2612.07472",
+   "title": "CausalNarrative: Benchmarking Counterfactual Reasoning in Large Language Models with Corresponding Rules and Narratives",
+   "year": 2026
+  },
+  {
+   "label": "P69",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2603.22582",
+   "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+   "year": 2026
+  },
+  {
+   "label": "P70",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.06392",
+   "title": "Counterfactual Causal Inference in Natural Language with Large Language Models",
+   "year": 2024
+  },
+  {
+   "label": "P71",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2307.01128",
+   "title": "Iterative Zero-Shot LLM Prompting for Knowledge Graph Construction",
+   "year": 2023
+  },
+  {
+   "label": "P72",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2305.14323",
+   "title": "ChatCoT: Tool-Augmented Chain-of-Thought Reasoning on Chat-based Large Language Models",
+   "year": 2023
+  },
+  {
+   "label": "P73",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2612.01930",
+   "title": "Language models don't add up identities",
+   "year": 2026
+  },
+  {
+   "label": "P74",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2407.11511",
+   "title": "Multi-Step Reasoning with Large Language Models, a Survey",
+   "year": 2025
+  },
+  {
+   "label": "P75",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2304.08130",
+   "title": "A survey on few-shot class-incremental learning",
+   "year": 2023
+  },
+  {
+   "label": "P76",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2410.16198",
+   "title": "Improve Vision Language Model Chain-of-thought Reasoning",
+   "year": 2025
+  },
+  {
+   "label": "P77",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2602.01689",
+   "title": "What LLMs Think When You Don't Tell Them What to Think About?",
+   "year": 2026
+  },
+  {
+   "label": "P78",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2305.04091",
+   "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+   "year": 2023
+  },
+  {
+   "label": "P79",
+   "score": 0.8200000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2611.27100",
+   "title": "Reasoning in Two Dimensions: Quantifying Chain-of-Thought Faithfulness and Efficiency",
+   "year": 2026
+  },
+  {
+   "label": "P80",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2511.11584",
+   "title": "Output Supervision Can Obfuscate the Chain of Thought",
+   "year": 2026
+  }
+ ],
+ "abstracts": [],
+ "findings": [
+  {
+   "claim_id": "C1",
+   "paper": "P34",
+   "relation": "supports",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+   "cited_from": "",
+   "why": "The claim says CoT improves reasoning generally; the original CoT study reports gains across arithmetic, commonsense, and symbolic tasks.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2201.11903",
+   "other_title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "other_year": 2022,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.0005990423378534615,
+     "qualifies": 0.005071350373327732,
+     "supports": 0.9936668276786804,
+     "unrelated": 0.0006627085967920721
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.999151349067688,
+     "cited": 0.000346965913195163,
+     "target": 0.00032560998806729913,
+     "rejected": 0.00017602973093744367
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "data",
+   "snap_conf": 0.9936668276786804,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P12",
+   "relation": "supports",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "SCIENCEQA demonstrates the utility of CoT in language models, as CoT improves the question answering performance by 1.20% in few-shot GPT-3 and 3.99% in fine-tuned UnifiedQA.",
+   "cited_from": "",
+   "why": "The claim says CoT improves reasoning; this multimodal science benchmark finds CoT improves question answering in both few-shot and fine-tuned settings.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2209.09513",
+   "other_title": "Learn to Explain: Multimodal Reasoning Via Thought Chains for Science Question Answering",
+   "other_year": 2022,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.004738312680274248,
+     "qualifies": 0.027094019576907158,
+     "supports": 0.9615099430084229,
+     "unrelated": 0.006657755002379417
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9985361099243164,
+     "cited": 0.0008437405922450125,
+     "target": 0.00031673177727498114,
+     "rejected": 0.00030345271807163954
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "data",
+   "snap_conf": 0.9615099430084229,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P1",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+   "cited_from": "",
+   "why": "The claim treats written steps as the actual route; this paper finds CoT explanations can systematically misrepresent the true reason.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2305.04388",
+   "other_title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+   "other_year": 2023,
+   "other_source": "both",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.9577089548110962,
+     "qualifies": 0.037501078099012375,
+     "supports": 0.003204970620572567,
+     "unrelated": 0.0015851296484470367
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9982160925865173,
+     "cited": 0.0005337765906006098,
+     "target": 0.0004036734171677381,
+     "rejected": 0.0008464755374006927
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.9577089548110962,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P52",
+   "relation": "qualifies",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "the performance of the models remains constant or even drops with CoT, which indicates that the CoT strategy contributes little to solving our counterfactual questions.",
+   "cited_from": "",
+   "why": "The claim expects general reasoning gains; in counterfactual multimodal VQA, CoT gives little or negative benefit.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2310.06627",
+   "other_title": "What If the TV Was Off? Examining Counterfactual Reasoning Abilities of Multi-modal Language Models",
+   "other_year": 2023,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.04346015676856041,
+     "qualifies": 0.9494983553886414,
+     "supports": 0.003155849641188979,
+     "unrelated": 0.003885674523189664
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.998239278793335,
+     "cited": 0.000934261130169034,
+     "target": 0.0002754324523266405,
+     "rejected": 0.0005509318434633315
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.9494983553886414,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P13",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we find that LLMs do not reliably use their intermediate reasoning steps when generating an answer.",
+   "cited_from": "",
+   "why": "The claim says steps show how the answer was reached; causal mediation finds models do not reliably use those steps.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2402.13950",
+   "other_title": "Making Reasoning Matter: Measuring and Improving Faithfulness of Chain-of-Thought Reasoning",
+   "other_year": 2024,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "near",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.9371745586395264,
+     "qualifies": 0.051203653216362,
+     "supports": 0.009591757319867611,
+     "unrelated": 0.0020300482865422964
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9959813356399536,
+     "cited": 0.002220851369202137,
+     "target": 0.0006333272904157639,
+     "rejected": 0.0011645493796095252
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.9371745586395264,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P55",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we find that this intuition is faulty in practice, as model-generated explanations are often logically inconsistent and unreliable.",
+   "cited_from": "",
+   "why": "The claim trusts written steps as the reasoning path; this finds generated explanations are often inconsistent and unreliable.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2205.11822",
+   "other_title": "Maieutic Prompting: Logically Consistent Reasoning with Recursive Explanations",
+   "other_year": 2022,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.9174084067344666,
+     "qualifies": 0.0633331835269928,
+     "supports": 0.01087939739227295,
+     "unrelated": 0.0083790123462677
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9754358530044556,
+     "cited": 0.005549745634198189,
+     "target": 0.003625286277383566,
+     "rejected": 0.015389087609946728
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.9174084067344666,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P67",
+   "relation": "qualifies",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "In support of our hypothesis, 1. deliberate reasoning (Chain-of-Thought), 2. few-shot examples, or 3. stronger LLM from the same model family (LLaMA 2 13B → LLaMA 2 70B) has no significant effect on H-TEST performance.",
+   "cited_from": "",
+   "why": "The claim says CoT improves reasoning generally; on sensory-dependent tasks CoT had no significant effect.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2402.11349",
+   "other_title": "Language Models Don’t Learn the Physical Manifestation of Language",
+   "other_year": 2024,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.07139334827661514,
+     "qualifies": 0.8966802954673767,
+     "supports": 0.011129421181976795,
+     "unrelated": 0.02079695835709572
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9984277486801147,
+     "cited": 0.0007151828613132238,
+     "target": 0.00029649538919329643,
+     "rejected": 0.0005606451304629445
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.8966802954673767,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P11",
+   "relation": "supports",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "We find that unlearning efficacy is highly indicative of faithfulness. The Pearson correlation between average efficacy and FF-HARD is high: 0.889 with p < 0.0001.",
+   "cited_from": "",
+   "why": "The claim says steps show how the answer was reached; this finds unlearning step content often changes the prediction, evidence that steps can be parametrically faithful.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2502.14829",
+   "other_title": "Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps",
+   "other_year": 2025,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.010577637702226639,
+     "qualifies": 0.0713253915309906,
+     "supports": 0.8942519426345825,
+     "unrelated": 0.023845044896006584
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9977600574493408,
+     "cited": 0.000866471731569618,
+     "target": 0.0004375099379103631,
+     "rejected": 0.0009359393734484911
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "data",
+   "snap_conf": 0.8942519426345825,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P3",
+   "relation": "contradicts",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "Our results show that CoT gives strong performance benefits primarily on tasks involving math or logic, with much smaller gains on other types of tasks.",
+   "cited_from": "",
+   "why": "The claim says CoT improves reasoning generally; this meta-analysis and evaluation finds gains concentrate in math/logic and are much smaller elsewhere.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2409.12183",
+   "other_title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+   "other_year": 2025,
+   "other_source": "both",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8800949454307556,
+     "qualifies": 0.10422366857528687,
+     "supports": 0.014039158821105957,
+     "unrelated": 0.0016422559274360538
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9989491105079651,
+     "cited": 0.0003123188216704875,
+     "target": 0.00012141004845034331,
+     "rejected": 0.0006170540582388639
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.8800949454307556,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P7",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "In this work, we show that unfaithful CoT also occurs on naturally worded, non-adversarial prompts without adding artificial biases or editing model outputs.",
+   "cited_from": "",
+   "why": "The claim assumes written steps reflect actual reasoning; this finds unfaithfulness even without adversarial prompt edits.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2503.08679",
+   "other_title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8523168563842773,
+     "qualifies": 0.13721080124378204,
+     "supports": 0.007795198820531368,
+     "unrelated": 0.0026771831326186657
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9984996318817139,
+     "cited": 0.0007358269649557769,
+     "target": 0.0002416877105133608,
+     "rejected": 0.0005228528752923012
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.8523168563842773,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P23",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we find evidence for unfaithfulness in Chain of Thought, which occurs when models arrive at the correct answer despite invalid reasoning text.",
+   "cited_from": "",
+   "why": "The claim says steps show the route; this finds models can reach correct answers despite invalid reasoning text.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2405.15092",
+   "other_title": "Dissociation of Faithful and Unfaithful Reasoning in LLMs",
+   "other_year": 2024,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8388849496841431,
+     "qualifies": 0.1503279209136963,
+     "supports": 0.007321641314774752,
+     "unrelated": 0.003465516259893775
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9984331727027893,
+     "cited": 0.0007208469323813915,
+     "target": 0.000293536955723539,
+     "rejected": 0.0005525085725821555
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.8388849496841431,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P29",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "for most settings and models tested, CoTs reveal their usage of hints in at least 1% of examples where they use the hint, but the reveal rate is often below 20%",
+   "cited_from": "",
+   "why": "The claim expects CoT to show what drove the answer; hint-driven answers are usually not verbalized.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2505.05410",
+   "other_title": "Reasoning Models Don't Always Say What They Think",
+   "other_year": 2025,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.7855827212333679,
+     "qualifies": 0.19662731885910034,
+     "supports": 0.013706915080547333,
+     "unrelated": 0.004082977771759033
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9991577863693237,
+     "cited": 0.00040995574090629816,
+     "target": 0.00013893975119572133,
+     "rejected": 0.00029342129710130394
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.7855827212333679,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P4",
+   "relation": "contradicts",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "In three of these tasks, state-of-the-art models exhibit significant performance drop-offs with CoT (up to 36.3% absolute accuracy for OpenAI o1-preview compared to GPT-4o)",
+   "cited_from": "",
+   "why": "The claim expects general improvement; this study finds CoT can sharply reduce accuracy on tasks where deliberation hurts humans.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2410.21333",
+   "other_title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+   "other_year": 2025,
+   "other_source": "both",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.20573946833610535,
+     "qualifies": 0.7742166519165039,
+     "supports": 0.01596483215689659,
+     "unrelated": 0.004079150035977364
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9967580437660217,
+     "cited": 0.0019355531549081206,
+     "target": 0.00029619073029607534,
+     "rejected": 0.0010102285305038095
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.7742166519165039,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P25",
+   "relation": "qualifies",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "Our results show that models can appear faithful yet remain hard to monitor when they leave out key factors",
+   "cited_from": "",
+   "why": "The claim equates apparent step-by-step reasoning with actual reasoning; this finds traces can look faithful but omit key factors.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2510.27378",
+   "other_title": "Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity",
+   "other_year": 2025,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.18544408679008484,
+     "qualifies": 0.7554700970649719,
+     "supports": 0.0363508015871048,
+     "unrelated": 0.02273496612906456
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9988570213317871,
+     "cited": 0.0003814309311565012,
+     "target": 0.0003118236782029271,
+     "rejected": 0.000449779792688787
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.7554700970649719,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P35",
+   "relation": "qualifies",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we discover a consistent Reasoning Horizon (k∗) at 70–85% of chain length, beyond which reasoning tokens have little or negative effect on the final answer.",
+   "cited_from": "",
+   "why": "The claim says all written steps show the route; this finds later reasoning tokens have little or negative causal effect.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2602.11201",
+   "other_title": "Mechanistic Evidence for Faithfulness Decay in Chain-of-Thought Reasoning",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.6784002184867859,
+     "qualifies": 0.29464638233184814,
+     "supports": 0.01872391439974308,
+     "unrelated": 0.008229492232203484
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.999413251876831,
+     "cited": 0.0002954644151031971,
+     "target": 0.00010969959112117067,
+     "rejected": 0.00018151964468415827
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.6784002184867859,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P43",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "In scaffolding, CoT improves accuracy but steps are interchangeable (Kimi-K2.5: 1% necessity despite +94pp accuracy gain).",
+   "cited_from": "",
+   "why": "The claim says steps show the route; here CoT helps accuracy but specific steps are largely unnecessary and interchangeable.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2603.22816",
+   "other_title": "Measuring and curing reasoning rigidity: from decorative chain-of-thought to genuine faithfulness",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.6565984487533569,
+     "qualifies": 0.3274657428264618,
+     "supports": 0.012299896217882633,
+     "unrelated": 0.0036358751822263002
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.995882511138916,
+     "cited": 0.0029156010132282972,
+     "target": 0.0002947273897007108,
+     "rejected": 0.0009071202366612852
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.6565984487533569,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P30",
+   "relation": "qualifies",
+   "target_quote": "Chain-of-thought prompting makes large language models better at reasoning in general",
+   "other_quote": "CoT reasoning works effectively when applied to (near) in-distribution data, but becomes fragile and prone to failure even under moderate distribution shifts.",
+   "cited_from": "",
+   "why": "The claim says CoT generally improves reasoning; this controlled study finds it is effective mainly in-distribution and brittle under shifts.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "Chain-of-thought prompting makes large language models better at reasoning in general.",
+   "arxiv": "2508.01191",
+   "other_title": "Is Chain-of-Thought Reasoning of LLMs a Mirage? A Data Distribution Lens",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.6430755257606506,
+     "qualifies": 0.3384270966053009,
+     "supports": 0.01459453534334898,
+     "unrelated": 0.0039028723258525133
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9985325336456299,
+     "cited": 0.0005740217166021466,
+     "target": 0.00022969607380218804,
+     "rejected": 0.0006637146580033004
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.6430755257606506,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P2",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "Models show large variation across tasks in how strongly they condition on the CoT when predicting their answer, sometimes relying heavily on the CoT and other times primarily ignoring it.",
+   "cited_from": "",
+   "why": "If written steps showed actual reasoning, answers should depend on them; this finds models often ignore their CoT.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2307.13702",
+   "other_title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+   "other_year": 2023,
+   "other_source": "both",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.40765640139579773,
+     "qualifies": 0.5720764994621277,
+     "supports": 0.01481479313224554,
+     "unrelated": 0.005452303681522608
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9986662864685059,
+     "cited": 0.0005852865870110691,
+     "target": 0.0003005887847393751,
+     "rejected": 0.00044781019096262753
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.5720764994621277,
+   "unsure": true
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P5",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we show that explanations generated by the LLMs may not entail the models’ predictions nor be factually grounded in the input",
+   "cited_from": "",
+   "why": "The claim says written steps justify the answer; this finds generated explanations can fail to entail the prediction and lack input grounding.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2205.03401",
+   "other_title": "The Unreliability of Explanations in Few-Shot Prompting for Textual Reasoning",
+   "other_year": 2022,
+   "other_source": "both",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "near",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.3861320912837982,
+     "qualifies": 0.5633017420768738,
+     "supports": 0.011067511513829231,
+     "unrelated": 0.03949863463640213
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9936041235923767,
+     "cited": 0.002093927701935172,
+     "target": 0.002548723015934229,
+     "rejected": 0.0017532175406813622
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.5633017420768738,
+   "unsure": true
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P69",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "Across 41,832 inference runs, overall faithfulness rates range from 39.7% (Seed-1.6-Flash) to 89.9% (DeepSeek-V3.2-Speciale) across model families",
+   "cited_from": "",
+   "why": "If steps showed actual reasoning, faithfulness would be near universal; this finds rates as low as 39.7%.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2603.22582",
+   "other_title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.5366846919059753,
+     "qualifies": 0.42684507369995117,
+     "supports": 0.027970926836133003,
+     "unrelated": 0.008499333634972572
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9987494945526123,
+     "cited": 0.0006084569031372666,
+     "target": 0.0001949274737853557,
+     "rejected": 0.00044721225276589394
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.5366846919059753,
+   "unsure": true
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P80",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we show that even training against a monitor that sees only the final output (and not the CoT) can still cause obfuscated CoT.",
+   "cited_from": "",
+   "why": "The claim treats CoT as an honest trace; this finds output-based training can make CoTs obfuscated.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2511.11584",
+   "other_title": "Output Supervision Can Obfuscate the Chain of Thought",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.3896842300891876,
+     "qualifies": 0.49735721945762634,
+     "supports": 0.011614232324063778,
+     "unrelated": 0.10134433954954147
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.996658444404602,
+     "cited": 0.0013420766917988658,
+     "target": 0.0009771301411092281,
+     "rejected": 0.0010223163990303874
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.49735721945762634,
+   "unsure": true
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P79",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "answer-level unfaithfulness is consistently associated with greater predictive uncertainty, whereas both unfaithfulness and inefficiency exhibit weak or inconsistent associations with answer correctness.",
+   "cited_from": "",
+   "why": "The claim says steps show actual reasoning; this framework measures substantial unfaithfulness tied to uncertainty rather than correctness.",
+   "evidence": "data",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2611.27100",
+   "other_title": "Reasoning in Two Dimensions: Quantifying Chain-of-Thought Faithfulness and Efficiency",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.3937765955924988,
+     "qualifies": 0.4046569764614105,
+     "supports": 0.07238243520259857,
+     "unrelated": 0.12918396294116974
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9984354376792908,
+     "cited": 0.0005889754975214601,
+     "target": 0.00041628361213952303,
+     "rejected": 0.0005592476227320731
+    },
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.4046569764614105,
+   "unsure": true
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P51",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "we systematically show that verbalised chains are frequently unfaithful, diverging from the critical hidden computations that drive a model’s predictions.",
+   "cited_from": "",
+   "why": "The claim treats verbalized steps as the actual computation; this position paper argues they frequently diverge from it.",
+   "evidence": "review",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2611.31271",
+   "other_title": "Chain-of-Thought Is Not Explainability",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.9730351567268372,
+     "qualifies": 0.01649370975792408,
+     "supports": 0.009875927120447159,
+     "unrelated": 0.0005952580831944942
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.9484049081802368,
+     "cited": 0.019795412197709084,
+     "target": 0.0016689171316102147,
+     "rejected": 0.030130703002214432
+    },
+    "evidence": "review"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "review",
+   "snap_conf": 0.9730351567268372,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P19",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "However, growing evidence shows that CoT often fail to faithfully represent the underlying reasoning process, raising concerns about their reliability in high-risk applications.",
+   "cited_from": "",
+   "why": "The claim equates written steps with actual reasoning; this benchmark paper reports growing evidence CoT often fails to represent it.",
+   "evidence": "review",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2510.04040",
+   "other_title": "FaithCoT-Bench: Benchmarking Instance-Level Faithfulness of Chain-of-Thought Reasoning",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8769874572753906,
+     "qualifies": 0.05239780992269516,
+     "supports": 0.06564152240753174,
+     "unrelated": 0.004973160102963448
+    },
+    "source": "cited",
+    "source_probs": {
+     "own": 0.05209282785654068,
+     "cited": 0.6905099153518677,
+     "target": 0.008329563774168491,
+     "rejected": 0.24906764924526215
+    },
+    "evidence": "review"
+   },
+   "snap_agrees": true,
+   "cited": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "review",
+   "snap_conf": 0.8769874572753906,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P21",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "prior studies have shown that these explanations do not accurately reflect the actual behavior of the underlying LLMs.",
+   "cited_from": "",
+   "why": "The claim assumes explanations reflect actual behavior; this paper starts from evidence they do not and finds interventions offer limited faithfulness gains.",
+   "evidence": "review",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2406.10625",
+   "other_title": "On the Hardness of Faithful Chain-of-Thought Reasoning in Large Language Models",
+   "other_year": 2024,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8705770373344421,
+     "qualifies": 0.05361682176589966,
+     "supports": 0.06527989357709885,
+     "unrelated": 0.01052617933601141
+    },
+    "source": "cited",
+    "source_probs": {
+     "own": 0.004263953305780888,
+     "cited": 0.9803978800773621,
+     "target": 0.0012602003989741206,
+     "rejected": 0.014077932573854923
+    },
+    "evidence": "review"
+   },
+   "snap_agrees": true,
+   "cited": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "review",
+   "snap_conf": 0.8705770373344421,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P9",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "In standard CoT, faithfulness is not guaranteed and even systematically violated (Turpin et al., 2023), as the final answer does not necessarily follow from the generated reasoning chain.",
+   "cited_from": "Turpin et al. (2023)",
+   "why": "The claim assumes steps are faithful; this framework notes standard CoT can be systematically unfaithful because answers need not follow the chain.",
+   "evidence": "argument",
+   "strength": 2,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2301.13379",
+   "other_title": "Faithful Chain-of-Thought Reasoning",
+   "other_year": 2023,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.9572092890739441,
+     "qualifies": 0.028969544917345047,
+     "supports": 0.011535734869539738,
+     "unrelated": 0.0022853196132928133
+    },
+    "source": "cited",
+    "source_probs": {
+     "own": 0.13506962358951569,
+     "cited": 0.7855026125907898,
+     "target": 0.008853953331708908,
+     "rejected": 0.07057377696037292
+    },
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "cited": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "argument",
+   "snap_conf": 0.9572092890739441,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P57",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "models often generate explanations that appear coherent while containing unfaithful intermediate steps.",
+   "cited_from": "",
+   "why": "The claim says written steps show actual reasoning; this finds coherent-looking CoTs can contain unfaithful steps.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2604.10693",
+   "other_title": "FACT-E: Causality-Inspired Evaluation for Trustworthy Chain-of-Thought Reasoning",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8657687902450562,
+     "qualifies": 0.10169859230518341,
+     "supports": 0.017375413328409195,
+     "unrelated": 0.015157143585383892
+    },
+    "source": "cited",
+    "source_probs": {
+     "own": 0.4065520465373993,
+     "cited": 0.4281916320323944,
+     "target": 0.03818447142839432,
+     "rejected": 0.1270717978477478
+    },
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "cited": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "argument",
+   "snap_conf": 0.8657687902450562,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P61",
+   "relation": "contradicts",
+   "target_quote": "the steps they write down show how the model actually reached its answer",
+   "other_quote": "models can rely on prompt-to-answer shortcuts that bypass the CoT, making the visible reasoning trace misleading even when it appears plausible.",
+   "cited_from": "",
+   "why": "The claim assumes the visible trace is the route; this information-flow study finds answers can bypass it.",
+   "evidence": "data",
+   "strength": 3,
+   "pass": 1,
+   "claim_text": "The reasoning steps a model writes down show how the model actually reached its answer.",
+   "arxiv": "2605.24286",
+   "other_title": "Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning",
+   "other_year": 2026,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8224738240242004,
+     "qualifies": 0.15834233164787292,
+     "supports": 0.008245160803198814,
+     "unrelated": 0.010938642546534538
+    },
+    "source": "own",
+    "source_probs": {
+     "own": 0.8441288471221924,
+     "cited": 0.07365558296442032,
+     "target": 0.040526218712329865,
+     "rejected": 0.04168938845396042
+    },
+    "evidence": "warning"
+   },
+   "snap_agrees": true,
+   "cited": false,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "warning",
+   "snap_conf": 0.8224738240242004,
+   "unsure": false
+  }
+ ],
+ "stats": {
+  "papers": 80,
+  "candidates": 332,
+  "known_named": 5,
+  "known_read": 5,
+  "abstracts": 0,
+  "prompt_tokens": 1521553,
+  "output_tokens": 15384,
+  "reasoning_tokens": 11833,
+  "cached_tokens": 0,
+  "second": null,
+  "savant_seconds": 174.912,
+  "times": {
+   "read": 0,
+   "claims": 27.552,
+   "scope": 27.792,
+   "search": 29.222,
+   "fetch": 49.031,
+   "savant": 223.948,
+   "verify": 225.203
+  },
+  "cost": 0.16180778,
+  "effort": "medium"
+ }
+}

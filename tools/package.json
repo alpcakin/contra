@@ -1,0 +1,9 @@
+{
+  "name": "contra-tools",
+  "private": true,
+  "description": "Run the Contra pipeline in Node, for tests",
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
+}

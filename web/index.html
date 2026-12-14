@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contra</title>
+<meta name="description" content="Contra finds papers for and against the claims in your paper, article or transcript, with exact quotes.">
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stix-two-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=56">
+</head>
+<body data-view="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a id="brand" href="./">Contra</a>
+  <button id="again" class="text">New search</button>
+</header>
+
+<main id="home">
+  <h1>Papers for and against your claims.</h1>
+  <p class="lead">Contra finds the claims in your file, then the papers that agree or disagree.</p>
+  <form id="form" autocomplete="off">
+    <div id="sheet">
+      <div id="filerow">
+        <button type="button" id="attach"><span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b id="fname">Drop a paper, an article or a transcript</b><small id="fnote">PDF, Word, text or subtitles</small></span></button>
+        <button type="button" id="detach" class="text" aria-label="Remove the file" hidden>×</button>
+      </div>
+      <div class="write"><textarea id="text" rows="2" aria-label="Your own claims" placeholder="or write your claims here"></textarea>
+        <button type="submit" id="go">Search</button></div>
+      <input type="file" id="file" accept=".pdf,.docx,.txt,.md,.markdown,.srt,.vtt,application/pdf,text/plain" hidden>
+    </div>
+    <div class="keys">
+      <label>SubQ API key<input type="password" id="key" autocomplete="off" spellcheck="false"></label>
+      <label>OpenAlex key <i>optional</i><input type="password" id="oakey" autocomplete="off" spellcheck="false"></label>
+      <label class="keep"><input type="checkbox" id="remember"><span>Remember</span></label>
+    </div>
+    <p id="err" role="alert"></p>
+  </form>
+  <p class="examples">See an example: <button class="text ex" data-src="examples/einstein.json">a paper</button> <button class="text ex" data-src="examples/lecun.json">a podcast</button> <button class="text ex" data-src="examples/cot.json">a claim</button></p>
+</main>
+
+<section id="work" aria-live="off">
+  <div id="reader" aria-hidden="true"></div>
+  <p id="now" role="status"></p>
+  <p id="sub"></p>
+  <p id="claim" aria-hidden="true"></p>
+  <ol id="steps"></ol>
+  <button id="skip" class="text" hidden>Skip</button>
+  <details id="logbox"><summary>Log</summary><pre id="log"></pre></details>
+</section>
+
+<main id="results"></main>
+
+<footer>Runs in your browser with <a href="https://subq.ai">SubQ</a>, <a href="https://openalex.org">OpenAlex</a> and <a href="https://arxiv.org">arXiv</a>. Thank you to arXiv for use of its open access interoperability. #BuiltWithSavant</footer>
+<script src="core.js?v=56"></script>
+<script type="module" src="app.js?v=56"></script>
+</body>
+</html>

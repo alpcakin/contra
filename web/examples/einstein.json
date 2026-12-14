@@ -1,0 +1,2336 @@
+{
+ "version": 5,
+ "created": "2026-12-13T23:30:21.086Z",
+ "mode": "paper",
+ "target": {
+  "title": "DOES THE INERTIA OF A BODY DEPEND UPON ITS ENERGY-CONTENT?",
+  "arxiv": null,
+  "chars": 5893
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "quote": "The mass of a body is a measure of its energy-content; if the energy changes\nby L, the mass changes in the same sense by L/9 × 1020, the energy being\nmeasured in ergs, and the mass in grammes.",
+   "queries": [
+    "mass energy equivalence test",
+    "inertial mass energy content"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9893753528594971,
+    "own_result": 0.007380671799182892,
+    "detail": 0.0024818379897624254,
+    "cited": 0.0007621963159181178
+   },
+   "orig_id": "C1"
+  },
+  {
+   "id": "C2",
+   "claim": "If a body gives off energy L as radiation, its mass diminishes by L/c².",
+   "quote": "If a body gives off the energy L in the form of radiation, its mass diminishes\nby L/c2.",
+   "queries": [
+    "mass energy equivalence radiation",
+    "Einstein mass energy relation"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9874677658081055,
+    "own_result": 0.0077334679663181305,
+    "detail": 0.0038118427619338036,
+    "cited": 0.0009869362693279982
+   },
+   "orig_id": "C2"
+  },
+  {
+   "id": "C3",
+   "claim": "Radiation conveys inertia between the emitting and absorbing bodies.",
+   "quote": "If the theory corresponds to the facts, radiation conveys inertia between the\nemitting and absorbing bodies.",
+   "queries": [
+    "radiation inertia emitting absorbing bodies",
+    "photon inertia absorption emission"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9920893907546997,
+    "own_result": 0.00403664680197835,
+    "detail": 0.003055018372833729,
+    "cited": 0.0008188929641619325
+   },
+   "orig_id": "C3"
+  },
+  {
+   "id": "C4",
+   "claim": "The kinetic energy of the body diminishes as a result of light emission, and the amount of diminution is independent of the body's properties.",
+   "quote": "The kinetic energy of the body with respect to (ξ, η, ζ) diminishes as a result\nof the emission of light, and the amount of diminution is independent of the\nproperties of the body.",
+   "queries": [
+    "kinetic energy light emission",
+    "emission radiation kinetic energy"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.9745182394981384,
+    "own_result": 0.015328887850046158,
+    "detail": 0.008298181928694248,
+    "cited": 0.001854709000326693
+   },
+   "orig_id": "C4"
+  },
+  {
+   "id": "C5",
+   "claim": "The difference K0 − K1, like the kinetic energy of the electron, depends on the velocity.",
+   "quote": "Moreover, the difference K0 − K1, like the kinetic energy\nof the electron (§ 10), depends on the velocity.",
+   "queries": [
+    "velocity dependence kinetic energy",
+    "relativistic kinetic energy electron"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.8865112066268921,
+    "own_result": 0.03458574414253235,
+    "detail": 0.026659861207008362,
+    "cited": 0.05224324390292168
+   },
+   "orig_id": "C5"
+  },
+  {
+   "id": "C6",
+   "claim": "Neglecting magnitudes of fourth and higher orders, K0 − K1 equals (1/2)(L/c²)v².",
+   "quote": "Neglecting magnitudes of fourth and higher orders we may place\nK0 − K1 = 1\n2\nL\nc2 v2.",
+   "queries": [
+    "relativistic kinetic energy low velocity",
+    "mass energy equivalence kinetic energy"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.8319528698921204,
+    "own_result": 0.04867593199014664,
+    "detail": 0.11632628738880157,
+    "cited": 0.0030449305195361376
+   },
+   "orig_id": "C6"
+  },
+  {
+   "id": "C7",
+   "claim": "The additive constant C does not change during the emission of light.",
+   "quote": "since C does not change during the emission of light.",
+   "queries": [
+    "additive constant energy emission",
+    "kinetic energy additive constant"
+   ],
+   "scope": "general",
+   "scope_probs": {
+    "general": 0.8110392093658447,
+    "own_result": 0.02781614661216736,
+    "detail": 0.1577424257993698,
+    "cited": 0.0034022422041743994
+   },
+   "orig_id": "C7"
+  }
+ ],
+ "claims_skipped": [],
+ "known": [],
+ "known_unread": [],
+ "engine": "OpenAlex",
+ "queries": [
+  "mass energy equivalence test",
+  "inertial mass energy content",
+  "mass energy equivalence radiation",
+  "Einstein mass energy relation",
+  "radiation inertia emitting absorbing bodies",
+  "photon inertia absorption emission",
+  "kinetic energy light emission",
+  "emission radiation kinetic energy",
+  "velocity dependence kinetic energy",
+  "relativistic kinetic energy electron",
+  "relativistic kinetic energy low velocity",
+  "mass energy equivalence kinetic energy",
+  "additive constant energy emission",
+  "kinetic energy additive constant"
+ ],
+ "papers": [
+  {
+   "label": "P1",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1904.07096",
+   "title": "Joint mass-and-energy test of the equivalence principle at the 10−10 level using atoms with specified mass and internal energy",
+   "year": 2021
+  },
+  {
+   "label": "P2",
+   "score": 2.62,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C2",
+    "C6"
+   ],
+   "arxiv": "physics/0506138",
+   "title": "Influence of Gravitation on Mass-Energy Equivalence Relation",
+   "year": 2005
+  },
+  {
+   "label": "P3",
+   "score": 1.32,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1708.09524",
+   "title": "Thermodynamics of radiation pressure and photon momentum",
+   "year": 2017
+  },
+  {
+   "label": "P4",
+   "score": 1.9,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "astro-ph/0404107",
+   "title": "On the Kinetic Energy and Radiative Efficiency of Gamma‐Ray Bursts",
+   "year": 2004
+  },
+  {
+   "label": "P5",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "2301.09149",
+   "title": "Dependence of the kinetic energy absorption capacity of bistable mechanical metamaterials on impactor mass and velocity",
+   "year": 2023
+  },
+  {
+   "label": "P6",
+   "score": 1.6400000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C6",
+    "C7"
+   ],
+   "arxiv": "0809.4675",
+   "title": "Abstract composition rule for relativistic kinetic energy in the thermodynamical limit",
+   "year": 2008
+  },
+  {
+   "label": "P7",
+   "score": 1.96,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1402.3980",
+   "title": "Energy deposition by heavy ions: Additivity of kinetic and potential energy contributions in hillock formation on CaF2",
+   "year": 2014
+  },
+  {
+   "label": "P8",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "physics/9802030",
+   "title": "Contribution to Inertial Mass by Reaction of the Vacuum to Accelerated Motion",
+   "year": 1998
+  },
+  {
+   "label": "P9",
+   "score": 3.1799999999999997,
+   "hits": 4,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1407.8507",
+   "title": "Einstein and Planck on mass–energy equivalence in 1905–1906: a modern perspective",
+   "year": 2014
+  },
+  {
+   "label": "P10",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1407.1810",
+   "title": "PICsar: A 2.5D axisymmetric, relativistic, electromagnetic, Particle in Cell code with a radiation absorbing boundary",
+   "year": 2014
+  },
+  {
+   "label": "P11",
+   "score": 1.68,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "1703.02392",
+   "title": "Turbulent Kinetic Energy in the Energy Balance of a Solar Flare",
+   "year": 2017
+  },
+  {
+   "label": "P12",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1505.02587",
+   "title": "Scattering of twisted relativistic electrons by atoms",
+   "year": 2015
+  },
+  {
+   "label": "P13",
+   "score": 3.48,
+   "hits": 4,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C5",
+    "C6"
+   ],
+   "arxiv": "gr-qc/9909014",
+   "title": "Kinetic energy and the equivalence principle",
+   "year": 1998
+  },
+  {
+   "label": "P14",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1711.06701",
+   "title": "Non-additive non-interacting kinetic energy of rare gas dimers",
+   "year": 2018
+  },
+  {
+   "label": "P15",
+   "score": 2.7199999999999998,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1906.03980",
+   "title": "Mass-energy equivalence in harmonically trapped particles",
+   "year": 2019
+  },
+  {
+   "label": "P16",
+   "score": 1.7599999999999998,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2101.11923",
+   "title": "Energy-mass equivalence from Maxwell equations",
+   "year": 2022
+  },
+  {
+   "label": "P17",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2409.15399",
+   "title": "Testing stimulated emission photon directions",
+   "year": 2024
+  },
+  {
+   "label": "P18",
+   "score": 1.52,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "2606.25035",
+   "title": "The kinetic-energy bottleneck in Fast Radio Burst models",
+   "year": 2026
+  },
+  {
+   "label": "P19",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "2011.06948",
+   "title": "Dependence of the WIMP Angular Kinetic-Energy Distribution on the Solar Galactic Orbital Velocity",
+   "year": 2020
+  },
+  {
+   "label": "P20",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "1803.10604",
+   "title": "Gravitational attraction until relativistic equipartition of internal and translational kinetic energies",
+   "year": 2018
+  },
+  {
+   "label": "P21",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2502.08088",
+   "title": "Radiometric temperature measurement for metal additive manufacturing via temperature emissivity separation",
+   "year": 2025
+  },
+  {
+   "label": "P22",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2201.12136",
+   "title": "The kilogram: inertial or gravitational mass?",
+   "year": 2022
+  },
+  {
+   "label": "P23",
+   "score": 2.06,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C2",
+    "C3"
+   ],
+   "arxiv": "0807.2915",
+   "title": "Electromagnetic radiation, motion of a particle and energy-mass relation",
+   "year": 2008
+  },
+  {
+   "label": "P24",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "quant-ph/0101082",
+   "title": "Inertia of Casimir energy",
+   "year": 1993
+  },
+  {
+   "label": "P25",
+   "score": 1.9,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C4",
+    "C5"
+   ],
+   "arxiv": "2308.00662",
+   "title": "Electromagnetic Conversion into Kinetic and Thermal Energies",
+   "year": 2023
+  },
+  {
+   "label": "P26",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1910.04535",
+   "title": "Spectral and temporal properties of Compton scattering by mildly relativistic thermal electrons",
+   "year": 2020
+  },
+  {
+   "label": "P27",
+   "score": 1.7,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C6"
+   ],
+   "arxiv": "1308.2936",
+   "title": "Equivalence Principle and Bound Kinetic Energy",
+   "year": 2013
+  },
+  {
+   "label": "P28",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "cond-mat/0701339",
+   "title": "Partial equivalence of statistical ensembles and kinetic energy",
+   "year": 2007
+  },
+  {
+   "label": "P29",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1010.5557",
+   "title": "The Energy-Momentum Tensor in General Relativity and in Alternative Theories of Gravitation, and the Gravitational vs. Inertial Mass",
+   "year": 2010
+  },
+  {
+   "label": "P30",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "hep-th/0610189",
+   "title": "Test of Einstein's Mass-Energy Relation",
+   "year": 2018
+  },
+  {
+   "label": "P31",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1902.01191",
+   "title": "Magnetic absorption of VHE photons in the magnetosphere of the Crab pulsar",
+   "year": 2018
+  },
+  {
+   "label": "P32",
+   "score": 1.1,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "2111.03405",
+   "title": "Probing the High-energy Gamma-Ray Emission Mechanism in the Vela Pulsar via Phase-resolved Spectral and Energy-dependent Light-curve Modeling",
+   "year": 2022
+  },
+  {
+   "label": "P33",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1806.05863",
+   "title": "Centrality dependence of kinetic freeze-out temperature and transverse flow velocity in high energy nuclear collisions",
+   "year": 2021
+  },
+  {
+   "label": "P34",
+   "score": 1.38,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "arxiv": "1704.02523",
+   "title": "Kinetic approach to relativistic dissipation",
+   "year": 2017
+  },
+  {
+   "label": "P35",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2001.08145",
+   "title": "Additivity of Röntgen term and recoil-induced correction to spontaneous emission rate",
+   "year": 2020
+  },
+  {
+   "label": "P36",
+   "score": 2.62,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1412.2060",
+   "title": "Einstein and the Formal Equivalence of Mass and Energy",
+   "year": 2014
+  },
+  {
+   "label": "P37",
+   "score": 2.5999999999999996,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1108.2250",
+   "title": "Hasenohrl and the Equivalence of Mass and Energy",
+   "year": 2011
+  },
+  {
+   "label": "P38",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2504.05115",
+   "title": "Inertia-induced power law scaling in martensites",
+   "year": 2025
+  },
+  {
+   "label": "P39",
+   "score": 1.6,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C3",
+    "C4"
+   ],
+   "arxiv": "astro-ph/0411805",
+   "title": "High‐Energy Emission from Millisecond Pulsars",
+   "year": 2005
+  },
+  {
+   "label": "P40",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "2211.01493",
+   "title": "Magnetic fields and relativistic electrons fill entire galaxy cluster",
+   "year": 2022
+  },
+  {
+   "label": "P41",
+   "score": 1.3399999999999999,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "arxiv": "1609.04851",
+   "title": "Kinetic Turbulence in Relativistic Plasma: From Thermal Bath to Nonthermal Continuum",
+   "year": 2017
+  },
+  {
+   "label": "P42",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2510.19785",
+   "title": "Green Finance and Carbon Emissions: A Nonlinear and Interaction Analysis Using Bayesian Additive Regression Trees",
+   "year": 2025
+  },
+  {
+   "label": "P43",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1201.3896",
+   "title": "Inertial mass and its various representations",
+   "year": 2013
+  },
+  {
+   "label": "P44",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "0805.1400",
+   "title": "Did Einstein prove E=mc2?",
+   "year": 2009
+  },
+  {
+   "label": "P45",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1804.07654",
+   "title": "Verification of detailed balance for γ absorption and emission in Dy isotopes",
+   "year": 2018
+  },
+  {
+   "label": "P46",
+   "score": 1,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "astro-ph/0409539",
+   "title": "Time‐dependent Numerical Model for the Emission of Radiation from Relativistic Plasma",
+   "year": 2005
+  },
+  {
+   "label": "P47",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1104.5652",
+   "title": "Dependence of kinetic friction on velocity: Master equation approach",
+   "year": 2011
+  },
+  {
+   "label": "P48",
+   "score": 1.8199999999999998,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C6",
+    "C7"
+   ],
+   "arxiv": "1907.07057",
+   "title": "Kinetic energy properties and weak equivalence principle in a space with generalized uncertainty principle",
+   "year": 2020
+  },
+  {
+   "label": "P49",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1103.2162",
+   "title": "A new estimate on the indirect Coulomb energy",
+   "year": 2011
+  },
+  {
+   "label": "P50",
+   "score": 1.6800000000000002,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C6"
+   ],
+   "arxiv": "2406.19037",
+   "title": "Witnessing mass-energy equivalence with trapped atom interferometers",
+   "year": 2025
+  },
+  {
+   "label": "P51",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "2509.12477",
+   "title": "The Mass and Velocity of Light from Energy and Momentum Conservation",
+   "year": 2025
+  },
+  {
+   "label": "P52",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2206.06447",
+   "title": "Searches for continuous-wave gravitational radiation",
+   "year": 2023
+  },
+  {
+   "label": "P53",
+   "score": 0.98,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "1901.02844",
+   "title": "Electron radiated power in cyclotron radiation emission spectroscopy experiments",
+   "year": 2019
+  },
+  {
+   "label": "P54",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1108.5977",
+   "title": "Relativistic Electron Experiment for the Undergraduate Laboratory",
+   "year": 2011
+  },
+  {
+   "label": "P55",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "nucl-th/0509040",
+   "title": "Relativistic nuclear energy density functional constrained by low-energy QCD",
+   "year": 2006
+  },
+  {
+   "label": "P56",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2507.06314",
+   "title": "Alcohol additives to enhance ammonia-methane combustion efficiency and reduce emissions: A reactive force field analysis",
+   "year": 2025
+  },
+  {
+   "label": "P57",
+   "score": 1.96,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1204.6575",
+   "title": "Did Poincaré explore the inertial mass-energy equivalence?",
+   "year": 2012
+  },
+  {
+   "label": "P58",
+   "score": 1.58,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1404.4044",
+   "title": "Breakdown of the equivalence between gravitational mass and energy for a composite quantum body",
+   "year": 2014
+  },
+  {
+   "label": "P59",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "astro-ph/0507387",
+   "title": "Deceleration of a Relativistic, Photon‐rich Shell: End of Preacceleration, Damping of Magnetohydrodynamic Turbulence, and the Emission Mechanism of Gamma‐Ray Bursts",
+   "year": 2006
+  },
+  {
+   "label": "P60",
+   "score": 0.96,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "1907.05051",
+   "title": "Emission peaks in the light curve of core collapse supernovae by late jets",
+   "year": 2020
+  },
+  {
+   "label": "P61",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1610.06866",
+   "title": "Relativistic-electron-driven magnetic reconnection in the laboratory",
+   "year": 2018
+  },
+  {
+   "label": "P62",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "2112.13827",
+   "title": "Mass–Energy Equivalence in Bound Three-Nucleon Systems",
+   "year": 2023
+  },
+  {
+   "label": "P63",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2409.11914",
+   "title": "Developing orbital-dependent corrections for the non-additive kinetic energy in subsystem density functional theory",
+   "year": 2025
+  },
+  {
+   "label": "P64",
+   "score": 2.4000000000000004,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1601.06077",
+   "title": "Weak values obtained from mass-energy equivalence",
+   "year": 2017
+  },
+  {
+   "label": "P65",
+   "score": 1.3599999999999999,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2"
+   ],
+   "arxiv": "2609.32368",
+   "title": "From Mass to Energy-Momentum: The Field-Theoretic Perspective on the Energy-Mass Relation",
+   "year": 2026
+  },
+  {
+   "label": "P66",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "0812.4576",
+   "title": "GRAIN ALIGNMENT INDUCED BY RADIATIVE TORQUES: EFFECTS OF INTERNAL RELAXATION OF ENERGY AND COMPLEX RADIATION FIELD",
+   "year": 2009
+  },
+  {
+   "label": "P67",
+   "score": 1.66,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4",
+    "C5"
+   ],
+   "arxiv": "0808.1258",
+   "title": "Simulating radiation and kinetic processes in relativistic plasmas",
+   "year": 2008
+  },
+  {
+   "label": "P68",
+   "score": 1.62,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C7"
+   ],
+   "arxiv": "1410.6603",
+   "title": "Kinetic energy transport in Rayleigh–Bénard convection",
+   "year": 2015
+  },
+  {
+   "label": "P69",
+   "score": 1.1,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "arxiv": "2106.09235",
+   "title": "An introduction to the relativistic kinetic theory on curved spacetimes",
+   "year": 2022
+  },
+  {
+   "label": "P70",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "0809.0599",
+   "title": "Parton energy loss due to synchrotron-like gluon emission",
+   "year": 2008
+  },
+  {
+   "label": "P71",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1102.1170",
+   "title": "A Re-interpretation of the Concept of Mass and of the Relativistic Mass-Energy Relation",
+   "year": 2009
+  },
+  {
+   "label": "P72",
+   "score": 2.2800000000000002,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1208.5756",
+   "title": "BREAKDOWN OF THE EQUIVALENCE BETWEEN PASSIVE GRAVITATIONAL MASS AND ENERGY FOR A QUANTUM BODY",
+   "year": 2015
+  },
+  {
+   "label": "P73",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "0809.1003",
+   "title": "Photon and graviton mass limits",
+   "year": 2010
+  },
+  {
+   "label": "P74",
+   "score": 0.94,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "astro-ph/0003157",
+   "title": "Very-high-energy gamma radiation associated with the unshocked wind of the Crab pulsar",
+   "year": 2000
+  },
+  {
+   "label": "P75",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1501.05466",
+   "title": "ELECTRON HEATING IN A RELATIVISTIC, WEIBEL-UNSTABLE PLASMA",
+   "year": 2015
+  },
+  {
+   "label": "P76",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "physics/0402038",
+   "title": "Dialogue on the Principle of Mass-Energy Equivalence",
+   "year": 2004
+  },
+  {
+   "label": "P77",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1003.4824",
+   "title": "On a Broken Formal Symmetry between Kinetic and Gravitational Energy",
+   "year": 2010
+  },
+  {
+   "label": "P78",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2206.08769",
+   "title": "Mass-energy equivalence in gravitationally bound quantum states of the neutron",
+   "year": 2022
+  },
+  {
+   "label": "P79",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "0709.1199",
+   "title": "Generalized Misner-Sharp quasilocal mass in Einstein-Gauss-Bonnet gravity",
+   "year": 2008
+  },
+  {
+   "label": "P80",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "physics/9902035",
+   "title": "The Electromagnetic Quantum Gravity Theory: On Quantum Inertia and the Einstein Principle of Equivalence",
+   "year": 1999
+  },
+  {
+   "label": "P81",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "2104.12683",
+   "title": "Collective spontaneous emission and kinetic equations for one-photon light in random media",
+   "year": 2022
+  },
+  {
+   "label": "P82",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "2511.19222",
+   "title": "Velocity dependence of kinetic friction by multi-scale Quantum Mechanics/Green's Function molecular dynamics",
+   "year": 2025
+  },
+  {
+   "label": "P83",
+   "score": 1.38,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "arxiv": "1301.5333",
+   "title": "THE MAXIMUM ENERGY OF ACCELERATED PARTICLES IN RELATIVISTIC COLLISIONLESS SHOCKS",
+   "year": 2013
+  },
+  {
+   "label": "P84",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2610.25520",
+   "title": "Multiplicative Noise in Nanolaser Amplification: From Discrete Emission Events to the Additive-Noise Limit",
+   "year": 2026
+  },
+  {
+   "label": "P85",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1909.09084",
+   "title": "New definitions of 3D acceleration and inertial mass not violating F=MA in the Special Relativity",
+   "year": 2021
+  },
+  {
+   "label": "P86",
+   "score": 2.54,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1404.3765",
+   "title": "Does the Equivalence between Gravitational Mass and Energy Survive for a Composite Quantum Body?",
+   "year": 2014
+  },
+  {
+   "label": "P87",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "cond-mat/0512255",
+   "title": "Breakdown of the mirror image symmetry in the optical absorption/emission spectra of oligo(para-phenylene)s",
+   "year": 2005
+  },
+  {
+   "label": "P88",
+   "score": 0.92,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "quant-ph/0402146",
+   "title": "Decoherence of matter waves by thermal emission of radiation",
+   "year": 2004
+  },
+  {
+   "label": "P89",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "astro-ph/9910280",
+   "title": "The Profile of a Narrow Line after Single Scattering by Maxwellian Electrons: Relativistic Corrections to the Kernel of the Integral Kinetic Equation",
+   "year": 2000
+  },
+  {
+   "label": "P90",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "2502.03042",
+   "title": "Energy diffusion and advection coefficients in kinetic simulations of relativistic plasma turbulence",
+   "year": 2025
+  },
+  {
+   "label": "P91",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "quant-ph/0703074",
+   "title": "Laser-induced ultrafast electron emission from a field emission tip",
+   "year": 2007
+  },
+  {
+   "label": "P92",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1308.1840",
+   "title": "Mass bounds for baryogenesis from particle decays and the inert doublet model",
+   "year": 2014
+  },
+  {
+   "label": "P93",
+   "score": 0.9,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "1301.6091",
+   "title": "Historical Approach to Physics according to Kant, Einstein, and Hegel",
+   "year": 2013
+  },
+  {
+   "label": "P94",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1510.02152",
+   "title": "Challenging the presence of scalar charge and dipolar radiation in binary pulsars",
+   "year": 2016
+  },
+  {
+   "label": "P95",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "1012.3578",
+   "title": "ON THE SIMULTANEOUS GENERATION OF HIGH-ENERGY EMISSION AND SUBMILLIMETER/INFRARED RADIATION FROM ACTIVE GALACTIC NUCLEI",
+   "year": 2010
+  },
+  {
+   "label": "P96",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1408.4209",
+   "title": "Systematics of kinetic freeze-out properties in high energy collisions from STAR",
+   "year": 2014
+  },
+  {
+   "label": "P97",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "1811.03240",
+   "title": "Relativistic Supernova Ejecta Colliding with a Circumstellar Medium: An Application to the Low-luminosity GRB 171205A",
+   "year": 2019
+  },
+  {
+   "label": "P98",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2311.18133",
+   "title": "Energy Gap from Step Structure of the Analytically Inverted Non-Additive Kinetic Potential",
+   "year": 2023
+  },
+  {
+   "label": "P99",
+   "score": 1.6999999999999997,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "1704.02296",
+   "title": "Quantum test of the equivalence principle for atoms in coherent superposition of internal energy states",
+   "year": 2017
+  },
+  {
+   "label": "P100",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "physics/0310019",
+   "title": "Electrodynamics and the Mass-Energy Equivalence Principle.",
+   "year": 2006
+  },
+  {
+   "label": "P101",
+   "score": 0.88,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1406.4774",
+   "title": "NON-THERMAL GAMMA-RAY EMISSION FROM DELAYED PAIR BREAKDOWN IN A MAGNETIZED AND PHOTON-RICH OUTFLOW",
+   "year": 2014
+  },
+  {
+   "label": "P102",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "2305.02988",
+   "title": "Kinetic approach of light-nuclei production in intermediate-energy heavy-ion collisions",
+   "year": 2023
+  },
+  {
+   "label": "P103",
+   "score": 1.1400000000000001,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "arxiv": "1809.10809",
+   "title": "Kinetic simulations of mildly relativistic shocks – I. Particle acceleration in high Mach number shocks",
+   "year": 2019
+  },
+  {
+   "label": "P104",
+   "score": 2.06,
+   "hits": 3,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C2",
+    "C6"
+   ],
+   "arxiv": "2405.03694",
+   "title": "Mass-energy equivalence and the gravitational redshift: Does energy always have mass?",
+   "year": 2024
+  },
+  {
+   "label": "P105",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2011.14768",
+   "title": "Frequency-resolved radio and high-energy emission of pulsars",
+   "year": 2021
+  },
+  {
+   "label": "P106",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "2111.13093",
+   "title": "Inertial energy dissipation in nuclear dynamics",
+   "year": 2022
+  },
+  {
+   "label": "P107",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "0808.0437",
+   "title": "The Einstein formula: E 0 = mc 2. \"Isn't the Lord laughing?\"",
+   "year": 2008
+  },
+  {
+   "label": "P108",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2608.12098",
+   "title": "Photon emission from rotating plasmas: A generalized McLerran-Toimela formula and the onset of superradiance",
+   "year": 2026
+  },
+  {
+   "label": "P109",
+   "score": 0.86,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "physics/0501054",
+   "title": "Evidence from the special relativity and blackbody radiation theories for the existence of photons possessing zero kinetic energy",
+   "year": 1992
+  },
+  {
+   "label": "P110",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "cond-mat/9906138",
+   "title": "Extremal collision sequences of particles on a line: Optimal transmission of kinetic energy",
+   "year": 2001
+  },
+  {
+   "label": "P111",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "nucl-ex/9606001",
+   "title": "Universality of spectator fragmentation at relativistic bombarding energies",
+   "year": 1996
+  },
+  {
+   "label": "P112",
+   "score": 1.04,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C6",
+    "C7"
+   ],
+   "arxiv": "physics/0504016",
+   "title": "Hamilton’s principle: Why is the integrated difference of the kinetic and potential energy minimized?",
+   "year": 2005
+  },
+  {
+   "label": "P113",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "gr-qc/0208005",
+   "title": "Satellite Eötvös test of the weak equivalence principle for zero-point vacuum energy",
+   "year": 2002
+  },
+  {
+   "label": "P114",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "0705.2872",
+   "title": "Cosmological Coincidence and Dark Mass Problems in Einstein Universe and Friedman Dust Universe with Einstein's Lambda Quantum Cosmology Dark Energy Schroedinger Wave Motion",
+   "year": 2007
+  },
+  {
+   "label": "P115",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2504.17769",
+   "title": "Optically Induced Magnetic Inertia and Magnons from Non-Markovian Extension of the Landau-Lifshitz-Gilbert Equation",
+   "year": 2025
+  },
+  {
+   "label": "P116",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "1311.1505",
+   "title": "Magnetar powered GRBs: explaining the extended emission and X-ray plateau of short GRB light curves",
+   "year": 2013
+  },
+  {
+   "label": "P117",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "0704.3832",
+   "title": "Long‐Term Evolution of Magnetic Turbulence in Relativistic Collisionless Shocks: Electron‐Positron Plasmas",
+   "year": 2008
+  },
+  {
+   "label": "P118",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "1108.2513",
+   "title": "Low-energy effective field theory for finite-temperature relativistic superfluids",
+   "year": 2011
+  },
+  {
+   "label": "P119",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1812.06903",
+   "title": "High energy scattering and emission in QED&QCD media",
+   "year": 2018
+  },
+  {
+   "label": "P120",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "0710.0233",
+   "title": "Inertial mechanism: Dynamical mass as a source of particle creation",
+   "year": 2008
+  },
+  {
+   "label": "P121",
+   "score": 1.12,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C2",
+    "C6"
+   ],
+   "arxiv": "2209.06084",
+   "title": "Mass–energy connection without special relativity",
+   "year": 2020
+  },
+  {
+   "label": "P122",
+   "score": 0.84,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "1306.3564",
+   "title": "Impact of Triaxiality on the Emission and Absorption of Neutrons and Gamma Rays in Heavy Nuclei",
+   "year": 2013
+  },
+  {
+   "label": "P123",
+   "score": 1.48,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4",
+    "C5"
+   ],
+   "arxiv": "astro-ph/0604344",
+   "title": "A photon breeding mechanism for the high-energy emission of relativistic jets",
+   "year": 2006
+  },
+  {
+   "label": "P124",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1801.04957",
+   "title": "Kinetic energy and angular momentum of free particles in the gyratonic pp-waves space-times",
+   "year": 2018
+  },
+  {
+   "label": "P125",
+   "score": 0.78,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "2402.16218",
+   "title": "Relativistic Alfvén Turbulence at Kinetic Scales",
+   "year": 2024
+  },
+  {
+   "label": "P126",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "2405.02554",
+   "title": "Kinetic Energy and Streamline Properties for Irrotational Equatorial Wind Waves",
+   "year": 2026
+  },
+  {
+   "label": "P127",
+   "score": 1.4,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C1",
+    "C6"
+   ],
+   "arxiv": "1910.03694",
+   "title": "Breakdown of the equivalence between gravitational mass and energy due to quantum effects",
+   "year": 2019
+  },
+  {
+   "label": "P128",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "1701.00507",
+   "title": "Einstein relation and hydrodynamics of nonequilibrium mass transport processes",
+   "year": 2017
+  },
+  {
+   "label": "P129",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "2611.18332",
+   "title": "Radiation in relativistic plasmas via particle simulations",
+   "year": 2026
+  },
+  {
+   "label": "P130",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "astro-ph/0301268",
+   "title": "A Standard Kinetic Energy Reservoir in Gamma‐Ray Burst Afterglows",
+   "year": 2003
+  },
+  {
+   "label": "P131",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "1405.2938",
+   "title": "The energetics of relativistic magnetic reconnection: ion-electron repartition and particle distribution hardness",
+   "year": 2014
+  },
+  {
+   "label": "P132",
+   "score": 1.26,
+   "hits": 2,
+   "source": "search",
+   "claims": [
+    "C4",
+    "C6"
+   ],
+   "arxiv": "2610.12510",
+   "title": "On the notion of kinetic energy in a space–time of maximal proper acceleration",
+   "year": 2026
+  },
+  {
+   "label": "P133",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1603.01629",
+   "title": "Modelling the Central Constant Emission X-ray component of η Carinae",
+   "year": 2016
+  },
+  {
+   "label": "P134",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C1"
+   ],
+   "arxiv": "1305.6467",
+   "title": "A class of inert N-tuplet models with radiative neutrino mass and dark matter",
+   "year": 2013
+  },
+  {
+   "label": "P135",
+   "score": 0.78,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C2"
+   ],
+   "arxiv": "gr-qc/0507059",
+   "title": "Energy in the Einstein-aether theory",
+   "year": 2006
+  },
+  {
+   "label": "P136",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C3"
+   ],
+   "arxiv": "0901.4558",
+   "title": "POLARIZED INFRARED EMISSION BY POLYCYCLIC AROMATIC HYDROCARBONS RESULTING FROM ANISOTROPIC ILLUMINATION",
+   "year": 2009
+  },
+  {
+   "label": "P137",
+   "score": 0.8200000000000001,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C4"
+   ],
+   "arxiv": "2211.00264",
+   "title": "Extreme Electron Acceleration with Fixed Radiation Energy",
+   "year": 2022
+  },
+  {
+   "label": "P138",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C5"
+   ],
+   "arxiv": "2007.00825",
+   "title": "Energy scan/dependence of kinetic freeze-out scenarios of multi-strange and other identified particles in central nucleus–nucleus collisions",
+   "year": 2020
+  },
+  {
+   "label": "P139",
+   "score": 0.76,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C6"
+   ],
+   "arxiv": "1611.02389",
+   "title": "Accretion of a relativistic, collisionless kinetic gas into a Schwarzschild black hole",
+   "year": 2017
+  },
+  {
+   "label": "P140",
+   "score": 0.8,
+   "hits": 1,
+   "source": "search",
+   "claims": [
+    "C7"
+   ],
+   "arxiv": "1708.04273",
+   "title": "High-kinetic inductance additive manufactured superconducting microwave cavity",
+   "year": 2017
+  }
+ ],
+ "abstracts": [],
+ "findings": [
+  {
+   "claim_id": "C1",
+   "paper": "P16",
+   "relation": "supports",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "The mass-energy equivalence relation follows from the inertia or (taking the equivalence principle for granted) weight of confined field radiation.",
+   "why": "The claim says mass measures a body's energy content; this derivation shows confined massless radiation has inertia and obeys the mass-energy relation.",
+   "evidence": "data",
+   "strength": 3,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "2101.11923",
+   "other_title": "Energy-mass equivalence from Maxwell equations",
+   "other_year": 2022,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.01215225551277399,
+     "qualifies": 0.03424973040819168,
+     "supports": 0.9495001435279846,
+     "unrelated": 0.004097864031791687
+    },
+    "own_view": 0.9828146696090698,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "data",
+   "snap_conf": 0.9495001435279846,
+   "unsure": false
+  },
+  {
+   "claim_id": "C3",
+   "paper": "P24",
+   "relation": "supports",
+   "target_quote": "radiation conveys inertia between the emitting and absorbing bodies",
+   "other_quote": "vacuum fields stocked inside the cavity convey inertia between the two mirrors.",
+   "why": "The claim says radiation conveys inertia between emitter and absorber; this field analysis finds vacuum field energy in a cavity conveys inertia between its mirrors.",
+   "evidence": "data",
+   "strength": 3,
+   "claim_text": "Radiation conveys inertia between the emitting and absorbing bodies.",
+   "arxiv": "quant-ph/0101082",
+   "other_title": "Inertia of Casimir energy",
+   "other_year": 1993,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.07249908894300461,
+     "qualifies": 0.13462837040424347,
+     "supports": 0.7833964824676514,
+     "unrelated": 0.009476074017584324
+    },
+    "own_view": 0.8760400414466858,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "data",
+   "snap_conf": 0.7833964824676514,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P104",
+   "relation": "contradicts",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "Here, we show that this is not always the case. With the help a few thought experiments, we show that, for instance, the electric potential energy of a charged capacitor should not contribute to the capacitor’s gravitational rest mass (while still contributing to its linear momentum).",
+   "why": "The claim says a body's mass measures its energy content; this thought-experiment analysis argues stored electric energy need not contribute to gravitational rest mass.",
+   "evidence": "argument",
+   "strength": 3,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "2405.03694",
+   "other_title": "Mass-energy equivalence and the gravitational redshift: Does energy always have mass?",
+   "other_year": 2024,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.6874115467071533,
+     "qualifies": 0.3033336102962494,
+     "supports": 0.004505221266299486,
+     "unrelated": 0.0047496347688138485
+    },
+    "own_view": 0.9835880994796753,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.6874115467071533,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P2",
+   "relation": "qualifies",
+   "target_quote": "If a body gives off the energy L in the form of radiation, its mass diminishes by L/c2.",
+   "other_quote": "exhibiting the effect of gravitation (through Φs) on the decrease in mass due to the emission of energy L.",
+   "why": "The claim gives mass loss as L/c2; this derivation finds the decrease from emitted energy is modified by the gravitational potential.",
+   "evidence": "argument",
+   "strength": 2,
+   "claim_text": "If a body gives off energy L as radiation, its mass diminishes by L/c².",
+   "arxiv": "physics/0506138",
+   "other_title": "Influence of Gravitation on Mass-Energy Equivalence Relation",
+   "other_year": 2005,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.1051672026515007,
+     "qualifies": 0.6662352085113525,
+     "supports": 0.21493202447891235,
+     "unrelated": 0.013665585778653622
+    },
+    "own_view": 0.9901583790779114,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.6662352085113525,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P127",
+   "relation": "qualifies",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "The most spectacular effects are inequivalence of passive and active gravitational masses and energy at macroscopic level for ensemble of coherent superpositions of stationary quantum states.",
+   "why": "The claim treats mass and energy as equivalent; this review finds the equivalence can fail at the macroscopic level for coherent superpositions of stationary quantum states.",
+   "evidence": "review",
+   "strength": 2,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "1910.03694",
+   "other_title": "Breakdown of the equivalence between gravitational mass and energy due to quantum effects",
+   "other_year": 2019,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.6051934957504272,
+     "qualifies": 0.3712303042411804,
+     "supports": 0.013742086477577686,
+     "unrelated": 0.00983407162129879
+    },
+    "own_view": 0.9575538039207458,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "data",
+   "snap_conf": 0.6051934957504272,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P51",
+   "relation": "contradicts",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "Hence, irrespective of the light’s intensity, the electromagentic field in near-zero-index material is always massless.",
+   "why": "The claim ties mass to energy content; this calculation finds electromagnetic energy can remain massless in a near-zero-index medium.",
+   "evidence": "argument",
+   "strength": 1,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "2509.12477",
+   "other_title": "The Mass and Velocity of Light from Energy and Momentum Conservation",
+   "other_year": 2025,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "qualifies",
+    "probs": {
+     "contradicts": 0.1554737240076065,
+     "qualifies": 0.43687471747398376,
+     "supports": 0.08557936549186707,
+     "unrelated": 0.32207223773002625
+    },
+    "own_view": 0.9906133413314819,
+    "evidence": "data"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "qualifies",
+   "evidence_final": "data",
+   "snap_conf": 0.43687471747398376,
+   "unsure": true
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P100",
+   "relation": "contradicts",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "In the earlier paper by the author[1] it was demonstrated that H = mc2 is indeed valid only for the case of the electromagnetic field. For matter, the correct mass-energy equivalence relationship is H = mv2.",
+   "why": "The claim treats mass and energy as equivalent; this paper argues that for matter the correct relation is H = mv2, not H = mc2.",
+   "evidence": "argument",
+   "strength": 3,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "physics/0310019",
+   "other_title": "Electrodynamics and the Mass-Energy Equivalence Principle.",
+   "other_year": 2006,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8802551627159119,
+     "qualifies": 0.11002974212169647,
+     "supports": 0.0057366592809557915,
+     "unrelated": 0.003978405613452196
+    },
+    "own_view": 0.6761625409126282,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "argument",
+   "snap_conf": 0.8802551627159119,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P121",
+   "relation": "supports",
+   "target_quote": "If a body gives off the energy L in the form of radiation, its mass diminishes by L/c2.",
+   "other_quote": "Einstein’s 1905 mass–energy equivalence is a special case of this general relationship: the general mass–energy connection turns to a mass–energy equivalence when is applied to the case of a body emitting energy in the form of electromagnetic waves.",
+   "why": "The claim says emitted radiation reduces mass; this heuristic derivation finds mass-energy equivalence precisely for a body emitting electromagnetic waves without assuming special relativity.",
+   "evidence": "argument",
+   "strength": 2,
+   "claim_text": "If a body gives off energy L as radiation, its mass diminishes by L/c².",
+   "arxiv": "2209.06084",
+   "other_title": "Mass–energy connection without special relativity",
+   "other_year": 2020,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "near",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.03063512034714222,
+     "qualifies": 0.08278818428516388,
+     "supports": 0.879267156124115,
+     "unrelated": 0.007309547159820795
+    },
+    "own_view": 0.9450322389602661,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "argument",
+   "snap_conf": 0.879267156124115,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P76",
+   "relation": "contradicts",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "There are a number of reasons that support the mathematical expression H = mv2.",
+   "why": "The claim asserts mass measures energy content; this dialogue argues in favor of H = mv2 instead of the usual mass-energy formula.",
+   "evidence": "argument",
+   "strength": 2,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "physics/0402038",
+   "other_title": "Dialogue on the Principle of Mass-Energy Equivalence",
+   "other_year": 2004,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.8381066918373108,
+     "qualifies": 0.10832472890615463,
+     "supports": 0.023668508976697922,
+     "unrelated": 0.02990013360977173
+    },
+    "own_view": 0.8467651605606079,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "argument",
+   "snap_conf": 0.8381066918373108,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P44",
+   "relation": "qualifies",
+   "target_quote": "If a body gives off the energy L in the form of radiation, its mass diminishes by L/c2.",
+   "other_quote": "The mass-energy formula cannot be derived by Einstein’s 1905 argument, except as an approximate relation valid in the limit of low, nonrelativistic velocities for the internal motions of the system under consideration.",
+   "why": "The claim gives the mass change from emitted radiation; this critique argues Einstein's 1905 argument yields it only approximately for slow internal motions.",
+   "evidence": "argument",
+   "strength": 2,
+   "claim_text": "If a body gives off energy L as radiation, its mass diminishes by L/c².",
+   "arxiv": "0805.1400",
+   "other_title": "Did Einstein prove E=mc2?",
+   "other_year": 2009,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "contradicts",
+    "probs": {
+     "contradicts": 0.7296561002731323,
+     "qualifies": 0.23719345033168793,
+     "supports": 0.022542649880051613,
+     "unrelated": 0.010607890784740448
+    },
+    "own_view": 0.9781085252761841,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "contradicts",
+   "evidence_final": "argument",
+   "snap_conf": 0.7296561002731323,
+   "unsure": false
+  },
+  {
+   "claim_id": "C2",
+   "paper": "P9",
+   "relation": "supports",
+   "target_quote": "If a body gives off the energy L in the form of radiation, its mass diminishes by L/c2.",
+   "other_quote": "Claims in the literature that Einstein’s analysis was flawed, lacked generality, or was not rigorous, are rebutted.",
+   "why": "The claim states the mass loss from emitted radiation; this historical review defends Einstein's derivation of mass-energy equivalence against claims that it is invalid.",
+   "evidence": "review",
+   "strength": 2,
+   "claim_text": "If a body gives off energy L as radiation, its mass diminishes by L/c².",
+   "arxiv": "1407.8507",
+   "other_title": "Einstein and Planck on mass–energy equivalence in 1905–1906: a modern perspective",
+   "other_year": 2014,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.1684502214193344,
+     "qualifies": 0.05089694261550903,
+     "supports": 0.7097384929656982,
+     "unrelated": 0.07091427594423294
+    },
+    "own_view": 0.9018381237983704,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "argument",
+   "snap_conf": 0.7097384929656982,
+   "unsure": false
+  },
+  {
+   "claim_id": "C1",
+   "paper": "P107",
+   "relation": "supports",
+   "target_quote": "The mass of a body is a measure of its energy-content",
+   "other_quote": "Einstein’s true formula is E0 = mc2, where E0 is the energy contained in a body at rest, and that the mass of a body is independent of the velocity at which it travels.",
+   "why": "The claim relates a body's mass to its energy content; this historical review argues the valid relation is between mass and rest energy, E0 = mc2.",
+   "evidence": "review",
+   "strength": 2,
+   "claim_text": "The mass of a body is a measure of its energy-content; an energy change L changes the mass by L/9 × 1020 when energy is in ergs and mass in grammes.",
+   "arxiv": "0808.0437",
+   "other_title": "The Einstein formula: E 0 = mc 2. \"Isn't the Lord laughing?\"",
+   "other_year": 2008,
+   "other_source": "search",
+   "abstract_only": false,
+   "tq": "exact",
+   "oq": "exact",
+   "quotes_ok": true,
+   "snap": {
+    "relation": "supports",
+    "probs": {
+     "contradicts": 0.3138579726219177,
+     "qualifies": 0.09204410016536713,
+     "supports": 0.5775776505470276,
+     "unrelated": 0.016520313918590546
+    },
+    "own_view": 0.6912961006164551,
+    "evidence": "argument"
+   },
+   "snap_agrees": true,
+   "confirmed": true,
+   "final": "supports",
+   "evidence_final": "argument",
+   "snap_conf": 0.5775776505470276,
+   "unsure": true
+  }
+ ],
+ "stats": {
+  "papers": 140,
+  "candidates": 611,
+  "known_named": 0,
+  "known_read": 0,
+  "abstracts": 0,
+  "prompt_tokens": 2088161,
+  "output_tokens": 23582,
+  "reasoning_tokens": 22201,
+  "savant_seconds": 259.503,
+  "times": {
+   "read": 0.049,
+   "claims": 159.622,
+   "scope": 161.434,
+   "search": 163.729,
+   "fetch": 184.972,
+   "savant": 444.477,
+   "verify": 446.341
+  },
+  "cost": 0.22594982,
+  "effort": "medium"
+ }
+}

@@ -1,0 +1,13 @@
+# downloaded papers and run outputs stay local
+cache/
+runs/
+old_ui/
+.venv/
+tools/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# never commit keys
+.subq_key
+*.key
+.openalex_key
