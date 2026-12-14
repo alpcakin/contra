@@ -132,8 +132,34 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     const tail = t.slice(last.end), a = tail.match(APP);
     return t.slice(0, last.start) + (a ? "\n" + tail.slice(a.index) : "");
   }
-  // Markdown or text files: drop HTML comments (notes for the author, not part of the text).
-  const cleanMarkdown = t => (t || "").replace(/<!--[\s\S]*?-->/g, "").replace(/[ \t]+\n/g, "\n");
+  // Drop HTML comments (notes for the author, not part of the text).
+  const cleanComments = t => (t || "").replace(/<!--[\s\S]*?-->/g, "").replace(/[ \t]+\n/g, "\n");
+  // Markdown file: keep the words, drop the rest. A link address in the middle of a sentence breaks the word-for-word
+  // quote check, and one image inside the file can be longer than the text. Bold, lists, tables and formulas stay.
+  const MD_ENT = {amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”"};
+  function markdownToText(t) {
+    t = cleanComments(t.replace(/^﻿/, "").replace(/\r\n?/g, "\n")).replace(/data:[\w.+\/-]+;base64,[A-Za-z0-9+\/=]+/g, "");
+    const head = t.match(/^---\n([\s\S]*?)\n(?:---|\.\.\.)(?:\n|$)/);   // settings at the top of the file: keep only the title
+    if (head && head[1].split("\n").every(l => /^(?:[\w-]+:|\s|-|#|$)/.test(l))) {
+      const title = ((head[1].match(/^title:[ \t]*(.+)$/m) || [])[1] || "").replace(/^(["'])(.*)\1$/, "$2"), body = t.slice(head[0].length);
+      t = title && !body.includes(title) ? `# ${title}\n\n${body}` : body;
+    }
+    const ids = new Set(), word = (all, i) => i > 0 && /[\w\\]/.test(all[i - 1]);   // E[X](t) in a formula is not a link
+    const label = x => /^[\d,\s–-]+$/.test(x) ? `[${x}]` : x;                       // [12](#ref-12) stays [12]
+    t = t.replace(/^ {0,3}\[([^\]^\n][^\]\n]*)\]:[ \t]*(?:<[^>\n]*>|(?:https?:|mailto:|www\.|[#\/.])\S*)[^\n]*$/gm, (_, id) => { ids.add(id.toLowerCase()); return ""; });
+    for (const bang of ["!", ""]) {                                                  // images first: an image can be inside a link
+      t = t.replace(new RegExp(`${bang}\\[([^\\[\\]]*)\\]\\([ \\t]*(?:<[^>\\n]*>|(?:[^()\\s]|\\([^()\\s]*\\))*)(?:\\s+(?:"[^"\\n]*"|'[^'\\n]*'))?[ \\t]*\\)`, "g"),
+          (m, x, i, all) => !bang && word(all, i) ? m : label(x))
+        .replace(new RegExp(`${bang}\\[([^\\[\\]]*)\\]\\[([^\\[\\]]*)\\]`, "g"), (m, x, id) => ids.has((id || x).toLowerCase()) ? label(x) : m);
+    }
+    return t.replace(/!?\[\[([^\[\]|\n]*\|)?([^\[\]\n]*)\]\]/g, (m, _, x) => m[0] === "!" ? "" : x)     // [[Page|words]] in note apps
+      .replace(/\[\^[^\]\s]+\](?!:)/g, "")                                           // footnote numbers in the text
+      .replace(/<sup>/gi, "^").replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/?(?:a|abbr|b|blockquote|center|code|details|div|em|figcaption|figure|font|h[1-6]|hr|i|img|kbd|li|mark|ol|p|picture|s|small|source|span|strong|sub|summary|sup|table|tbody|td|th|thead|tr|u|ul)(?:\s[^<>]*=[^<>]*)?\s?\/?>/gi, "")
+      .replace(/&(?:#x([0-9a-f]{1,5})|#(\d{1,6})|(\w+));/gi, (m, x, d, n) => n ? (Object.hasOwn(MD_ENT, n.toLowerCase()) ? MD_ENT[n.toLowerCase()] : m) : String.fromCodePoint(x ? parseInt(x, 16) : +d))
+      .replace(/^(?:#{1,6}[ \t]*)?(?:\*\*|__)?(?:\d+\.?[ \t]+)?(?:\*\*|__)?(references|bibliography|literature cited)[ \t]*:?(?:\*\*|__)?[ \t]*#*$/gim, "## $1")
+      .replace(/\n{3,}/g, "\n\n").trim();
+  }
   // Video and podcast transcripts (copied from YouTube, .srt, .vtt): remove the timestamps. A timestamp in the middle of a
   // sentence breaks the word-for-word quote check. Other text stays as it is.
   const TS = "(?:\\d{1,2}:)?\\d{1,2}:\\d{2}(?:[.,]\\d{1,3})?";
@@ -189,7 +215,9 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder("utf-16le").decode(b);
     if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder("utf-16be").decode(b);
     if (b.subarray(0, 8000).includes(0)) throw new Fatal("Contra cannot read this file type. Use PDF, .docx or a text file.");   // a picture, a zip: never send it to SubQ
-    try { return new TextDecoder("utf-8", {fatal: true}).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); }
+    let t;
+    try { t = new TextDecoder("utf-8", {fatal: true}).decode(b); } catch (e) { t = new TextDecoder("windows-1252").decode(b); }
+    return /\.(md|markdown)$/i.test(name) ? markdownToText(t) : t;
   }
   // Chinese and Japanese text has no spaces between the words.
   const tooShort = t => t.trim().split(/\s+/).length < 4 && !/[\u3040-\u30ff\u3400-\u9fff]{6}/.test(t);
@@ -501,7 +529,7 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     const sources = hasText ? [{kind: "text", body: userText}] : [];
     if (mode !== "text") {
       let buf = opts.pdf;
-      if (opts.paperText) targetText = cleanText(cleanMarkdown(opts.paperText), OWN);
+      if (opts.paperText) targetText = cleanText(cleanComments(opts.paperText), OWN);
       else if (!buf) {
         if (!targetId) throw new Fatal("Give an arXiv ID, a PDF or a text.");
         buf = await arxivPdf(targetId);
