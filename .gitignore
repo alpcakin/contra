@@ -11,5 +11,6 @@ __pycache__/
 .subq_key
 *.key
 .openalex_key
+.env*
 # local files of the Cloudflare tool
 .wrangler/

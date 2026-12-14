@@ -86,7 +86,7 @@ async function arxivSearch(q, per = 50) {
 }
 const searchOpt = opt("--search", "openalex") === "arxiv" ? {search: arxivSearch, searchName: "arXiv search"} : {};
 const data = await globalThis.Contra.run({
-  arxiv: opt("--arxiv", null), text: opt("--text", null), paperText: opt("--file", null) ? fs.readFileSync(opt("--file", null), "utf8") : null,pdf: pdfPath ? fs.readFileSync(pdfPath).buffer : null, key, oaKey, ...searchOpt,n: opt("--n", "auto") === "auto" ? "auto" : +opt("--n", 80), effort: opt("--effort", "medium"), pdfToText, claimsOnly: process.argv.includes("--claims-only"), passes: +opt("--passes", 1), claimsFrom: opt("--claims-from", null) ? JSON.parse(fs.readFileSync(opt("--claims-from", null), "utf8")) : null, maxInputChars: opt("--max-chars", null) ? +opt("--max-chars", null) : undefined,
+  arxiv: opt("--arxiv", null), text: opt("--text", null), paperText: opt("--file", null) ? fs.readFileSync(opt("--file", null), "utf8") : null,pdf: pdfPath ? fs.readFileSync(pdfPath).buffer : null, key, oaKey, ...searchOpt,n: opt("--n", "auto") === "auto" ? "auto" : +opt("--n", 80), effort: opt("--effort", "medium"), pdfToText, claimsOnly: process.argv.includes("--claims-only"), claimsFrom: opt("--claims-from", null) ? JSON.parse(fs.readFileSync(opt("--claims-from", null), "utf8")) : null, maxInputChars: opt("--max-chars", null) ? +opt("--max-chars", null) : undefined,
   log: m => console.log(ts(), m),
   stage: (s, info) => {
     const line = `${s} ${JSON.stringify(info)}`;

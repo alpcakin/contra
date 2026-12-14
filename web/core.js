@@ -120,8 +120,6 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
   // Second reading: one reading misses findings, whatever the number of papers. It is sent as the next turn of the same
   // conversation (papers + task, first answer, this text). SubQ then reads the papers from its cache, at 1/10 of the price.
   // Text added to the end of the first message missed the cache most of the time.
-  const SECOND_TASK = `Your answer above is a first reading of these papers. It missed some findings. Do the TASK again: go through every OTHER paper, and give only findings that are NOT in your answer above (another paper, or a listed paper for another claim). All rules and limits of the TASK apply to this new list. Do not lower the standard to fill the list. If there is nothing new, return {"findings": []}. Return the same JSON format.`;
-
   // ------------------------------------------------------------------ text
   const REF = /^\s*(?:#{1,6}\s*)?(references|bibliography|literature cited)\s*$/gim;
   const APP = /^\s*(([Aa]ppendix|[Aa]ppendices|APPENDIX|[Ss]upplementary [Mm]aterial)\b.*|[A-Z](\.\d+)?\.?\s+[A-Z][A-Za-z\-]+(\s+[A-Za-z\-]+){1,7})\s*$/m;
@@ -186,16 +184,25 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
   async function fileToText(name, buf) {
     if (/\.docx$/i.test(name)) return docxToText(buf);
     if (/\.(doc|rtf|odt|pages)$/i.test(name)) throw new Fatal("Contra cannot read this file type. Save it as .docx, .txt or PDF.");
-    return new TextDecoder().decode(buf);
+    const b = new Uint8Array(buf);
+    if (!b.length) throw new Fatal("This file is empty.");
+    if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder("utf-16le").decode(b);
+    if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder("utf-16be").decode(b);
+    if (b.subarray(0, 8000).includes(0)) throw new Fatal("Contra cannot read this file type. Use PDF, .docx or a text file.");   // a picture, a zip: never send it to SubQ
+    try { return new TextDecoder("utf-8", {fatal: true}).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); }
   }
+  // Chinese and Japanese text has no spaces between the words.
+  const tooShort = t => t.trim().split(/\s+/).length < 4 && !/[\u3040-\u30ff\u3400-\u9fff]{6}/.test(t);
   function cleanText(t, maxChars = 160000) {
     t = t.replace(/(\w)-\n(\w)/g, "$1$2").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n");
     return stripReferences(t).slice(0, maxChars);
   }
   function norm(s) {
-    return (s || "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+    return String(s ?? "").normalize("NFKC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
       .replace(/[–—]/g, "-").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
+  // For the user's own text: the letters of all alphabets.
+  const letters = s => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
   // Compare letters and digits only, without spaces. A PDF splits words at the end of a line: "pre-" + "training" becomes
   // "pretraining" in our text, but Savant correctly copies "pre-training".
   const squash = s => s.replace(/ /g, "");
@@ -225,14 +232,18 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     if (f) t = f[1];
     const s = Math.min(...[t.indexOf("{"), t.indexOf("[")].filter(i => i >= 0));
     const e = Math.max(t.lastIndexOf("}"), t.lastIndexOf("]"));
-    if (!isFinite(s) || e < s) throw new Error("The answer had no JSON");
+    if (!isFinite(s) || e < s) throw new Error("SubQ's answer could not be read. Try again.");
     try { return JSON.parse(t.slice(s, e + 1)); }
     catch (err) {
       const items = completeObjects(t, "findings");
       if (items) return {findings: items, partial: true};
-      throw err;
+      const claims = completeObjects(t, "claims");
+      if (claims) return {title: (t.match(/"title"\s*:\s*"([^"\\]*)"/) || [])[1], claims, known: completeObjects(t, "known") || [], partial: true};
+      throw new Error("SubQ's answer could not be read. Try again.");
     }
   }
+  const listOf = x => (Array.isArray(x) ? x : []).filter(y => y && typeof y === "object");
+  const findingsOf = j => listOf(Array.isArray(j) ? j : j.findings);
   // For an answer that was cut off: every complete {...} object inside the array "key".
   function completeObjects(t, key) {
     const k = t.indexOf(`"${key}"`);
@@ -267,25 +278,46 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     return ((pt - ct) * PRICE.in + ct * PRICE.cached + ot * PRICE.out) / 1e6;
   }
   class Fatal extends Error {}
+  const get = (url, seconds = 60) => fetch(url, {signal: AbortSignal.timeout(seconds * 1000)});   // a dead connection must not stop the run for ever
+  const within = (p, ms) => { let t; return Promise.race([p, new Promise(r => { t = setTimeout(r, ms, null); })]).finally(() => clearTimeout(t)); };
+  const quiet = fn => (...a) => { try { if (fn) fn(...a); } catch (e) { console.warn("Page:", e.message); } };   // an error in the page never stops a paid run
 
   // ------------------------------------------------------------------ SubQ
+  // If SubQ refuses a key, its answer has no CORS header, so the browser only says "Failed to fetch". The list of models is
+  // open to everyone: if it loads, the network is fine, and SubQ refused the request.
+  let accepted = null;   // the last key that worked
+  const REFUSED = "SubQ refused the request. Check your API key and your credit at subq.ai.";
+  const subqIsUp = () => get(`${SUBQ}/models`, 15).then(r => r.ok, () => false);
+  const hide = (s, key) => String(s).split(key).join("…");   // an error text never shows the key
+  const errorText = (s, key) => {   // {"error": {"message": "…"}} -> the message
+    try { const j = JSON.parse(s), e = j.error || j.detail || j; s = e.message || s; } catch (e) { /* not JSON */ }
+    return hide(s, key).slice(0, 300);
+  };
+  const SILENCE = 10 * 60000;   // no data for this time: the connection is dead
+
   async function savant(key, content, {maxTokens, effort, log, tick, tries = 6, cacheKey}) {
+    let broken = 0;
     for (let a = 0; a < tries; a++) {
+      const stop = new AbortController(); let alarm = 0, started = false;
+      const alive = () => { clearTimeout(alarm); alarm = setTimeout(() => stop.abort(new Error("no data for 10 minutes")), SILENCE); };
+      alive();
       const t0 = Date.now();
       let wait = 10000 * 2 ** a;
       let timer = tick && setInterval(() => tick((Date.now() - t0) / 1000), 1000);
       try {
-        const r = await fetch(`${SUBQ}/chat/completions`, {method: "POST",
+        const r = await fetch(`${SUBQ}/chat/completions`, {method: "POST", signal: stop.signal,
           headers: {"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-          body: JSON.stringify({model: SAVANT, messages: Array.isArray(content) ? content : [{role: "user", content}], max_tokens: maxTokens,
+          body: JSON.stringify({model: SAVANT, messages: [{role: "user", content}], max_tokens: maxTokens,
             ...(cacheKey ? {prompt_cache_key: cacheKey} : {}),
             reasoning_effort: effort, stream: true, stream_options: {include_usage: true}})});
         if (r.ok) {
+          started = true; accepted = key;
           const rd = r.body.getReader(), dec = new TextDecoder();
           let buf = "", text = "", usage = {}, finish = null, sErr = null;
           for (;;) {
             const {value, done} = await rd.read();
             if (done) break;
+            alive();
             buf += dec.decode(value, {stream: true});
             let i;
             while ((i = buf.indexOf("\n")) >= 0) {
@@ -305,9 +337,10 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
           }
           if (!text) throw new Error(`empty answer after ${Math.round((Date.now() - t0) / 1000)}s` +
             ` (finish: ${finish}, error: ${sErr || "none"}, usage: ${JSON.stringify(usage)})`);
+          if (sErr) log("SubQ stopped the answer early: " + hide(sErr, key));
           return {text, usage, finish, seconds: (Date.now() - t0) / 1000};
         }
-        const det = (await r.text()).slice(0, 300);
+        const det = errorText(await r.text(), key);
         if (r.status === 401 || r.status === 403) throw new Fatal(`SubQ refused the key (HTTP ${r.status}). Check the key at subq.ai. ${det}`);
         if (r.status < 500 && r.status !== 429) throw new Fatal(`SubQ error HTTP ${r.status}: ${det}`);
         if (r.status === 429) {   // rate limit: wait longer (30 s, 1, 2, 4, 8 min), so a long run is not lost
@@ -317,34 +350,40 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
         } else log(`SubQ HTTP ${r.status}, retrying… ${det.slice(0, 200)}`);
       } catch (e) {
         if (e instanceof Fatal) throw e;
-        log("Savant network error, retrying… " + e.message);
-      } finally { if (timer) clearInterval(timer); }
+        const why = hide(e.message, key);
+        // SubQ can charge for an answer that did not arrive. So Contra sends the same request only one more time.
+        if (started && ++broken >= 2) throw new Fatal(`The answer from SubQ did not arrive, two times (${why}). Contra stopped, because each try can cost money.`);
+        if (!started && accepted !== key && await subqIsUp()) { if (a) throw new Fatal(REFUSED); wait = 2000; }
+        log("Savant network error, retrying… " + why);
+      } finally { clearTimeout(alarm); if (timer) clearInterval(timer); }
       if (a < tries - 1) await sleep(wait);
     }
-    throw new Error("Savant failed after retries");
+    throw new Error(await subqIsUp() ? REFUSED : "SubQ does not answer. Check your connection and try again later.");
   }
 
   async function snap(key, state, questions, log) {
     for (let a = 0; a < 5; a++) {
       try {
-        const r = await fetch(`${SUBQ}/systemone`, {method: "POST",
+        const r = await fetch(`${SUBQ}/systemone`, {method: "POST", signal: AbortSignal.timeout(120000),
           headers: {"Authorization": "Bearer " + key, "Content-Type": "application/json"},
           body: JSON.stringify({model: SNAP, state, questions})});
         if (r.ok) return await r.json();
-        const det = (await r.text()).slice(0, 300);
+        const det = errorText(await r.text(), key);
         if (r.status < 500 && r.status !== 429) throw new Fatal(`Snap error HTTP ${r.status}: ${det}`);
       } catch (e) { if (e instanceof Fatal) throw e; log("Snap network error, retrying…"); }
-      await sleep(3000 * 2 ** a);
+      if (a < 4) await sleep(3000 * 2 ** a);
     }
     throw new Error("Snap failed after retries");
   }
 
   // ------------------------------------------------------------------ search and full text
+  const plainQuery = q => q.replace(/[*?]/g, " ").replace(/\s+/g, " ").trim();   // OpenAlex refuses a search with * or ? in a word
   async function openAlexSearch(q, oaKey, perPage = 50) {
-    const url = `${OPENALEX}?search=${encodeURIComponent(q)}&filter=locations.source.id:${ARXIV_SOURCE}` +
+    const url = `${OPENALEX}?search=${encodeURIComponent(plainQuery(q))}&filter=locations.source.id:${ARXIV_SOURCE}` +
       `&per_page=${perPage}&select=id,display_name,publication_year,ids${oaKey ? "&api_key=" + encodeURIComponent(oaKey) : ""}`;
     for (let a = 0; a < 4; a++) {
-      const r = await fetch(url);
+      const r = await get(url).catch(() => null);
+      if (!r) { await sleep(2000 * 2 ** a); continue; }
       if (r.ok) {
         const d = await r.json();
         return (d.results || []).map(w => {
@@ -355,7 +394,8 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
       if (r.status === 429) {
         const body = await r.text();
         if (/budget|credit|USD|key/i.test(body)) throw new Fatal("OPENALEX_BUDGET");
-      }
+      } else if (oaKey && (r.status === 401 || r.status === 403)) throw new Fatal("OPENALEX_KEY");
+      else if (r.status < 500) break;   // the same search gives the same error
       await sleep(2000 * 2 ** a);
     }
     throw new Error("OpenAlex search failed");
@@ -363,7 +403,7 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
   async function s2Search(q) {
     const url = `${S2}?query=${encodeURIComponent(q)}&limit=100&fields=title,year,externalIds`;
     for (let a = 0; a < 6; a++) {
-      const r = await fetch(url).catch(() => null);   // a busy answer (429) has no CORS header, so the browser throws
+      const r = await get(url).catch(() => null);   // a busy answer (429) has no CORS header, so the browser throws
       if (r && r.ok) return ((await r.json()).data || []).map(p => (p.externalIds || {}).ArXiv &&
         {arxiv: p.externalIds.ArXiv, title: p.title || "", year: p.year}).filter(Boolean);
       await sleep(2000 * 2 ** a);
@@ -372,7 +412,8 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
   }
   async function arxivPdf(id) {
     for (let a = 0; a < 3; a++) {
-      const r = await fetch(`https://arxiv.org/pdf/${id}`);
+      const r = await get(`https://arxiv.org/pdf/${id}`, 120).catch(() => null);
+      if (!r) { if (a) return null; await sleep(2000); continue; }   // a wrong ID also looks like this: arXiv's 404 has no CORS header
       if (r.ok) return await r.arrayBuffer();
       if (r.status === 404) return null;
       await sleep(2000 * 2 ** a);
@@ -399,10 +440,10 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     return words.filter(Boolean).join(" ") || null;
   }
   async function openAlexLookup(title, oaKey) {
-    const url = `${OPENALEX}?search=${encodeURIComponent(title)}&per_page=5` +
+    const url = `${OPENALEX}?search=${encodeURIComponent(plainQuery(title))}&per_page=5` +
       `&select=id,display_name,publication_year,ids,doi,open_access,abstract_inverted_index,primary_location` +
       (oaKey ? "&api_key=" + encodeURIComponent(oaKey) : "");
-    const r = await fetch(url);
+    const r = await get(url);
     if (!r.ok) throw new Error("OpenAlex " + r.status);
     const hits = ((await r.json()).results || []).filter(w => titleSim(w.display_name || "", title) >= 0.8);
     if (!hits.length) return {exists: false};
@@ -434,17 +475,17 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
   }
 
   function arxivIdFrom(s) {
-    const m = (s || "").trim().match(/(\d{4}\.\d{4,5})(v\d+)?|([a-z\-]+(\.[A-Z]{2})?\/\d{7})/i);
+    const m = String(s ?? "").trim().match(/(\d{4}\.\d{4,5})(v\d+)?|([a-z\-]+(\.[A-Z]{2})?\/\d{7})/i);
     return m ? (m[1] || m[3]) : null;
   }
 
   // ------------------------------------------------------------------ pipeline
   // opts: {arxiv | pdf(ArrayBuffer) | text, key, oaKey, n, effort, pdfToText(buf)->string, log, stage(name, info)}
   async function run(opts) {
-    const log = opts.log || (() => {}), stage = opts.stage || (() => {});
+    const log = quiet(opts.log), stage = quiet(opts.stage), onPaper = quiet(opts.onPaper);
     const nOpt = opts.n || "auto", effort = opts.effort || "medium", key = opts.key;
     const T = {}, t0 = Date.now(), lap = k => { T[k] = (Date.now() - t0) / 1000; };
-    const toText = async buf => cleanText(await opts.pdfToText(buf));
+    const toText = async (buf, max) => cleanText(await opts.pdfToText(buf), max), OWN = 400000;   // OWN: limit for the user's own text, in characters
     // "both": the user gives a paper and also writes a claim. The user's claims come first.
     const hasText = !!(opts.text && opts.text.trim()), hasPaper = !!(opts.arxiv || opts.pdf || opts.paperText);
     const mode = hasText ? (hasPaper ? "both" : "text") : "paper";
@@ -454,23 +495,25 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     const targetId = mode !== "text" && opts.arxiv ? arxivIdFrom(opts.arxiv) : null;
     let targetText, userText = "";
     if (hasText) {
-      targetText = userText = cleanTranscript(opts.text).trim().slice(0, 400000);
-      if (userText.split(/\s+/).length < 4) throw new Fatal("Write at least one full sentence.");
+      targetText = userText = cleanTranscript(opts.text).trim().slice(0, OWN);
+      if (tooShort(userText)) throw new Fatal("Write at least one full sentence.");
     }
     const sources = hasText ? [{kind: "text", body: userText}] : [];
     if (mode !== "text") {
       let buf = opts.pdf;
-      if (opts.paperText) targetText = cleanText(cleanMarkdown(opts.paperText));
+      if (opts.paperText) targetText = cleanText(cleanMarkdown(opts.paperText), OWN);
       else if (!buf) {
         if (!targetId) throw new Fatal("Give an arXiv ID, a PDF or a text.");
         buf = await arxivPdf(targetId);
         if (!buf) throw new Fatal(`Could not download arXiv ${targetId}.`);
       }
-      if (!opts.paperText) targetText = await toText(buf);
+      if (!opts.paperText) targetText = await toText(buf, OWN);
       if (targetText.length < 3000) throw new Fatal(opts.paperText ? "The file is too short for a paper. Use the text mode." : "Could not read text from this PDF (is it a scan?).");
       sources.push({kind: "paper", body: targetText});
+      if (targetText.length >= OWN) log("Your paper is very long. Contra reads only the first 400,000 characters.");
       if (hasText) targetText = `${userText}\n\n=== THE USER'S PAPER ===\n${targetText}`;
     }
+    if (userText.length >= OWN) log("Your text is very long. Contra reads only the first 400,000 characters.");
     lap("read");
 
     // 2. claims: found now (Savant, then Snap), or reused from an earlier run (for tests with the same claims and searches)
@@ -483,8 +526,8 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
           : await savant(key, `=== PAPER ===\n${body}\n\n=== TASK ===\n${CLAIMS_TASK}`, {maxTokens: MAX_OUT, effort: "medium", log});
         const j = parseJSON(c.text), tag = id => id && sources.length > 1 ? `${kind}-${id}` : id;   // both lists start at C1
         return {kind, title: j.title, usage: c.usage || {},
-          claims: (j.claims || []).filter(x => x && x.claim).map(x => Object.assign(x, {id: tag(x.id), from: kind})),
-          known: (j.known || []).map(k => Object.assign(k, {claim_id: tag(k.claim_id)}))};
+          claims: listOf(Array.isArray(j) ? j : j.claims).filter(x => x.claim).map(x => Object.assign(x, {id: tag(x.id), from: kind})),
+          known: listOf(j.known).filter(k => k.title).map(k => Object.assign(k, {title: String(k.title), claim_id: tag(k.claim_id)}))};
       }));
       const sum = f => parts.reduce((t, p) => t + (f(p.usage) || 0), 0);
       const usage = {prompt_tokens: sum(u => u.prompt_tokens), completion_tokens: sum(u => u.completion_tokens),
@@ -497,14 +540,17 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
 
       // 2b. Snap keeps the claims that other studies can test
       stage("scope", {total: cands.length});
+      let failed = 0;
       await pmap(cands, 6, async x => {
         try {
+          if (failed >= 6) throw new Error("Snap does not answer");
           const res = await snap(key, {source: x.from === "text" ? "a text from a user" : "paper: " + title, claim: x.claim,
             quote: x.quote || "", context: x.quote ? context(x.quote, targetText, 800) : ""}, x.from === "text" ? SNAP_CLAIM_Q : SNAP_CLAIM_Q_PAPER, log);
           const a = res.answers.scope;
           x.scope = a.choice; x.scope_probs = a.probabilities;
-        } catch (e) { if (e instanceof Fatal) throw e; x.scope = "general"; x.scope_error = true; }
+        } catch (e) { if (e instanceof Fatal) throw e; failed++; x.scope = "general"; x.scope_error = true; }
       });
+      if (failed) log(`Snap did not check ${failed} of ${cands.length} claims. Contra keeps them.`);
       let kept = cands.filter(x => x.scope === "general");
       if (!kept.length) {   // never stop with nothing: keep the two claims that are most likely general
         kept = [...cands].sort((a, b) => ((b.scope_probs || {}).general || 0) - ((a.scope_probs || {}).general || 0)).slice(0, 2);
@@ -535,22 +581,36 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     if (opts.claimsOnly) return {mode, title, claims, claims_skipped: claimsSkipped, known: cl.known};
 
     // 3. search + known papers
-    const qList = claims.flatMap(x => (x.queries || []).filter(Boolean).map(q => ({q, cid: x.id})));
+    const qList = claims.flatMap(x => [].concat(x.queries || []).filter(q => typeof q === "string" && q.trim()).map(q => ({q, cid: x.id})));
     const queries = qList.map(x => x.q);
     stage("search", {queries: queries.length});
     let engine = opts.searchName || "OpenAlex", results;
-    let search = opts.search || ((q, per) => openAlexSearch(q, opts.oaKey, per));
+    let oaKey = opts.oaKey || null;
+    const oaSearch = (q, per) => openAlexSearch(q, oaKey, per).catch(e => {
+      if (e.message !== "OPENALEX_KEY") throw e;
+      if (oaKey) log("OpenAlex refused your OpenAlex key. Contra searches without it.");
+      oaKey = null; return openAlexSearch(q, null, per);
+    });
+    let search = opts.search || oaSearch;
+    // One search that fails does not stop the run.
+    const missed = (q, e) => { log(`The search “${q}” failed and is left out. ${e.message}`); return []; };
     try {
-      results = await pmap(queries, 4, q => search(q));
+      results = await pmap(queries, 4, q => search(q).catch(e => { if (e.message === "OPENALEX_BUDGET") throw e; return missed(q, e); }));
     } catch (e) {
       if (e.message !== "OPENALEX_BUDGET") throw e;
       log("OpenAlex daily free budget is used up. Using Semantic Scholar instead (slower). Add a free OpenAlex key to avoid this.");
       engine = "Semantic Scholar";
       results = [];
-      for (const q of queries) results.push(await s2Search(q));
+      let bad = 0;
+      for (const q of queries) {
+        if (bad < 2) try { results.push(await s2Search(q)); bad = 0; continue; } catch (err) { bad++; missed(q, err); }
+        results.push([]);
+      }
+      if (results.every(r => !r.length)) throw new Fatal("The free OpenAlex budget for today is empty, and Semantic Scholar does not answer. Add a free OpenAlex key, or try again later.");
       search = (q, per) => s2Search(q).then(r => r.slice(0, per || 50));
     }
-    const {found: known, missing: knownMissing} = await resolveKnown(cl.known, opts.oaKey, log);
+    if (results.every(r => !r.length)) throw new Fatal("The search found no arXiv papers for these claims. Write the claim in other words, or try again later.");
+    const {found: known, missing: knownMissing} = await resolveKnown(cl.known, oaKey, log);
     const tnorm = norm(title);
     const isTarget = p => p.arxiv === targetId || (mode !== "text" && tnorm && norm(p.title) === tnorm);
     const cand = new Map(), perClaim = new Map(claims.map(c => [c.id, new Map()]));
@@ -588,10 +648,10 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     stage("fetch", {done, total: pool.length});
     const texts = await pmap(pool, 4, async p => {
       let t = null;
-      try { const b = await arxivPdf(p.arxiv); t = b ? await toText(b) : null; } catch (e) { t = null; }
+      try { const b = await arxivPdf(p.arxiv); t = b ? await within(toText(b), 90000) : null; } catch (e) { t = null; }
       if (t && p.source === "savant" && !titleOnPage(p.title, t)) { log(`Savant's ID ${p.arxiv} is not “${p.title}”. Dropped.`); t = null; p.fail = "wrong_id"; }
       stage("fetch", {done: ++done, total: pool.length});
-      if (t && opts.onPaper) opts.onPaper({title: p.title, year: p.year, text: t.slice(0, 6000)});   // for the page animation
+      if (t) onPaper({title: p.title, year: p.year, text: t.slice(0, 6000)});   // for the page animation
       return t;
     });
     const papers = [];
@@ -612,7 +672,7 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
         arxiv: wrong ? null : p.arxiv, reason: wrong ? "wrong_id" : "no_text", lookup: p.lookup || null});
     });
     await pmap(knownUnread.filter(k => k.reason === "wrong_id" && !k.lookup), 4, async k => {
-      try { k.lookup = await openAlexLookup(k.title, opts.oaKey); } catch (e) { k.lookup = null; }
+      try { k.lookup = await openAlexLookup(k.title, oaKey); } catch (e) { k.lookup = null; }
       if (k.lookup && !k.lookup.exists) k.reason = "not_found";
     });
     const abstracts = [];
@@ -634,56 +694,19 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     parts.push(`=== TARGET CLAIMS ===\n${claims.map(x => `${x.id}: ${x.claim}${x.quote ? `\n    TARGET text: "${x.quote}"` : ""}`).join("\n")}\n\n=== TASK ===\n${FIND_TASK(papers.length, mode)}${absNote}`);
     const content = parts.join("\n");
     const estTokens = Math.round(content.length / 4);
-    const passes = opts.passes === 2 ? 2 : 1;   // off by default: it adds 2.5 to 3 minutes and cost
-    const cacheKey = "contra-" + Math.random().toString(36).slice(2);   // same key for both readings of this run
-    const tickFor = pass => s => stage("savant", {papers: papers.length, tokens: estTokens, seconds: s, pass, passes});
-    tickFor(1)(0);
-    const f = await savant(key, content, {maxTokens: MAX_OUT, effort, log, tick: tickFor(1), cacheKey});
-    const fj = parseJSON(f.text), firstAnswer = JSON.stringify({findings: fj.findings || []});
-    const raw = (fj.findings || []).map(x => Object.assign(x, {pass: 1}));
+    const cacheKey = "contra-" + Math.random().toString(36).slice(2);   // a retry of this run can use the SubQ cache
+    const tick = s => stage("savant", {papers: papers.length, tokens: estTokens, seconds: s});
+    tick(0);
+    const f = await savant(key, content, {maxTokens: MAX_OUT, effort, log, tick, cacheKey});
+    const fj = parseJSON(f.text), raw = findingsOf(fj);
     if (fj.partial || f.finish === "length") log(`Savant's answer was cut off (token limit). Contra kept the ${raw.length} complete findings.`);
     lap("savant");
-
-    // 5b. second reading: same papers, only findings that are not in the first list. A failure here never loses the first reading.
-    let f2 = null, second = null;
-    if (passes === 2) {
-      tickFor(2)(0);
-      try {
-        f2 = await savant(key, [{role: "user", content}, {role: "assistant", content: firstAnswer}, {role: "user", content: SECOND_TASK}],
-          {maxTokens: MAX_OUT, effort, log, tick: tickFor(2), tries: 3, cacheKey});
-        const more = parseJSON(f2.text).findings || [];
-        const idOf = x => `${x.paper}|${/^N/.test(x.claim_id || "") ? norm(x.claim || "") : x.claim_id}`;
-        const newClaims = new Map(raw.filter(x => /^N/.test(x.claim_id || "")).map(x => [x.claim_id, x.claim || ""]));
-        const seen = new Set(raw.map(idOf));
-        let added = 0;
-        for (const x of more) {
-          if (/^N/.test(x.claim_id || "")) {   // a new claim: reuse the ID only for the same claim
-            const old = newClaims.get(x.claim_id);
-            if (!x.claim) x.claim = old || "";
-            else if (old !== undefined && norm(old) !== norm(x.claim)) {
-              const same = [...newClaims].find(([, t]) => norm(t) === norm(x.claim));
-              let i = 1; while (newClaims.has(`N${i}`)) i++;
-              x.claim_id = same ? same[0] : `N${i}`;
-            }
-            newClaims.set(x.claim_id, x.claim);
-          }
-          if (seen.has(idOf(x))) continue;
-          seen.add(idOf(x)); raw.push(Object.assign(x, {pass: 2})); added++;
-        }
-        second = {reported: more.length, added};
-        log(`First reading: ${raw.length - added} findings. Second reading: ${added} more.`);
-      } catch (e) {
-        second = {error: String(e.message || e).slice(0, 200)};
-        log(`The second reading failed. Contra continues with the first reading. ${second.error}`);
-      }
-      lap("savant2");
-    }
 
     // 6. code quote check, then Snap
     const allP = papers.concat(abstracts);
     const byLabel = Object.fromEntries(allP.map(p => [p.label, p]));
     const claimById = Object.fromEntries(claims.map(x => [x.id, x]));
-    const targetN = norm(targetText);
+    const targetN = norm(targetText), targetL = mode === "paper" ? "" : letters(targetText);
     const normCache = {};
     const pn = p => normCache[p.label] || (normCache[p.label] = norm(p.text));
     const rows = raw.map(x => {
@@ -692,7 +715,7 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
         arxiv: p && p.arxiv, other_title: p && p.title, other_year: p && p.year, other_source: p && p.source,
         other_doi: p && p.doi, abstract_only: !!(p && p.abstract_only)});
       // A short user text: the claim's words must be in the text; length rules do not apply.
-      const inText = q => mode !== "paper" && norm(q) && targetN.includes(norm(q)) ? "exact" : quoteStatus(q, targetN);
+      const inText = q => mode !== "paper" && letters(q) && targetL.includes(letters(q)) ? "exact" : quoteStatus(q, targetN);
       r.tq = inText(x.target_quote);
       // If Savant's target quote is not in the target, use the claim's own quote from step 2, checked the same way.
       if (!["exact", "near"].includes(r.tq) && cc && cc.quote && ["exact", "near"].includes(inText(cc.quote))) {
@@ -709,8 +732,10 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     let checked = 0;
     const toCheck = rows.filter(r => r.quotes_ok);
     stage("verify", {done: 0, total: toCheck.length});
-    let snapTokens = 0;
-    await pmap(toCheck, 6, async r => {
+    let snapTokens = 0, unchecked = 0;
+    // The large request is already paid. If Snap fails here, the finding is "not checked", and the other findings stay.
+    await pmap(toCheck, 6, async r => { try {
+      if (unchecked >= 6) throw new Error("Snap does not answer");
       const p = byLabel[r.paper];
       const res = await snap(key, {target: mode === "text" ? "a text from a user" : mode === "both" ? "a text from a user and the paper: " + title : "paper: " + title, target_claim: r.claim_text,
         target_quote: r.target_quote, target_context: context(r.target_quote, targetText),
@@ -719,8 +744,10 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
       r.snap = {relation: a.relation.choice, probs: a.relation.probabilities, source: a.source.choice,
         source_probs: a.source.probabilities, evidence: a.evidence && a.evidence.choice};
       snapTokens += (res.usage || {}).input_tokens || 0;
+      } catch (e) { if (!unchecked++) log("Snap could not check a finding. " + e.message); r.snap = undefined; }
       stage("verify", {done: ++checked, total: toCheck.length});
     });
+    if (unchecked) log(`Snap did not check ${unchecked} of ${toCheck.length} findings. They are under “Not counted”.`);
     const conflict = new Set(["contradicts", "qualifies"]);
     for (const r of rows) {
       const s = r.snap;
@@ -739,7 +766,7 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
     lap("verify");
     stage("done", {});
 
-    const cost = savantCost(claimsUsage) + savantCost(f.usage) + savantCost(f2 ? f2.usage : {}) + snapTokens * PRICE.snap / 1e6;
+    const cost = savantCost(claimsUsage) + savantCost(f.usage) + snapTokens * PRICE.snap / 1e6;
     return {
       version: 5, created: new Date().toISOString(), mode,
       target: {title, arxiv: targetId, chars: targetText.length, text: hasText ? userText.slice(0, 5000) : undefined},
@@ -747,14 +774,12 @@ strength: 3 = direct and strong evidence, 2 = clear but partial, 1 = weak or ind
       papers: papers.map(({text, ...p}) => p),
       abstracts: abstracts.map(({text, ...a}) => a),
       findings: rows,
-      stats: {papers: papers.length, candidates: cand.size, known_named: (cl.known || []).length,
+      stats: {unchecked, papers: papers.length, candidates: cand.size, known_named: (cl.known || []).length,
         known_read: papers.filter(p => p.source !== "search").length, abstracts: abstracts.length, prompt_tokens: f.usage.prompt_tokens, output_tokens: f.usage.completion_tokens || 0, reasoning_tokens: ((f.usage.completion_tokens_details || {}).reasoning_tokens) || 0,
         cached_tokens: ((f.usage.prompt_tokens_details || {}).cached_tokens) || 0,
-        second: second && Object.assign(second, f2 ? {prompt_tokens: f2.usage.prompt_tokens, cached_tokens: ((f2.usage.prompt_tokens_details || {}).cached_tokens) || 0,
-          output_tokens: f2.usage.completion_tokens || 0, seconds: f2.seconds, cost: savantCost(f2.usage)} : {}),
-        savant_seconds: f.seconds + (f2 ? f2.seconds : 0), times: T, cost, effort},
+        savant_seconds: f.seconds, times: T, cost, effort},
     };
   }
 
-  G.Contra = {run, arxivIdFrom, fileToText, looksLikePaper, cleanTranscript, cleanText, norm, quoteStatus, parseJSON, Fatal, snap, SNAP_Q, SNAP_CLAIM_Q, SNAP_CLAIM_Q_PAPER, context};
+  G.Contra = {run, arxivIdFrom, fileToText, tooShort, looksLikePaper, cleanTranscript, cleanText, norm, quoteStatus, parseJSON, Fatal, snap, SNAP_Q, SNAP_CLAIM_Q, SNAP_CLAIM_Q_PAPER, context};
 })(typeof window !== "undefined" ? window : globalThis);

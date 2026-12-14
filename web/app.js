@@ -4,7 +4,7 @@ import {Sky, Reader, CALM, isShort} from "./paper.js?v=57";
 let pdfjs = null;
 async function pdfToText(buf) {
   if (!pdfjs) { pdfjs = await import("./vendor/pdf.min.mjs"); pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href; }
-  const doc = await pdfjs.getDocument({data: new Uint8Array(buf), verbosity: 0}).promise;
+  const doc = await pdfjs.getDocument({data: new Uint8Array(buf), verbosity: 0, isEvalSupported: false}).promise;
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const tc = await (await doc.getPage(i)).getTextContent();
@@ -36,7 +36,10 @@ Promise.all(["400 12px", "600 12px"].map(f => document.fonts.load(`${f} "STIX Tw
 // ------------------------------------------------------------------ input: a claim, a file, or both
 const text = $("text"), key = $("key"), oakey = $("oakey");
 let file = null;   // {name, pdf} or {name, text}
-key.value = localStorage.getItem("contra_key") || ""; oakey.value = localStorage.getItem("contra_oakey") || ""; $("remember").checked = !!key.value;
+// The browser can block its storage (private window, strict settings). The page then works without "Remember".
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { console.warn("No storage:", e.message); } return ""; };
+key.value = store("contra_key"); oakey.value = store("contra_oakey"); $("remember").checked = !!key.value;
+$("remember").onchange = e => { if (!e.target.checked) { store("contra_key", ""); store("contra_oakey", ""); } };   // forget the keys at once
 const fail = m => { $("err").textContent = m || ""; };
 const EMPTY = [$("fname").textContent, $("fnote").textContent];
 function setFile(f) {
@@ -112,10 +115,11 @@ $("form").onsubmit = async e => {
   e.preventDefault(); if (busy) return; fail();
   const inp = input();
   if (!inp) { text.focus(); return fail("Add a file or write a claim."); }
-  if (inp.text && inp.text.split(/\s+/).length < 4) { text.focus(); return fail("Write at least one full sentence."); }
+  if (inp.text && C.tooShort(inp.text)) { text.focus(); return fail("Write at least one full sentence."); }
   if (!key.value.trim()) { key.focus(); return fail("Add your SubQ API key."); }
+  if (!/^[\x21-\x7e]+$/.test(key.value.trim())) { key.focus(); return fail("This is not a SubQ API key. Copy the key again."); }
   const keep = $("remember").checked;
-  for (const [n, el] of [["contra_key", key], ["contra_oakey", oakey]]) keep && el.value.trim() ? localStorage.setItem(n, el.value.trim()) : localStorage.removeItem(n);
+  for (const [n, el] of [["contra_key", key], ["contra_oakey", oakey]]) store(n, keep ? el.value.trim() : "");
   $("skip").hidden = true; $("logbox").hidden = false;
   keepTab("contra_last"); keepTab("contra_run", JSON.stringify({text: text.value, file: file ? file.name : null}));
   let own = !!inp.pdf;   // the first PDF that the pipeline opens is the user's: the reader shows its text
@@ -155,7 +159,7 @@ const REASON = {not_on_arxiv: "not on arXiv", wrong_id: "wrong arXiv ID", no_tex
 const conf = f => f.snap_conf ?? ((f.snap || {}).probs || {})[f.final] ?? 0;
 const isUnsure = f => f.final !== "rejected" && (f.unsure ?? conf(f) < 0.6);
 const normT = t => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const ext = (href, t) => h("a", {href, target: "_blank", rel: "noopener"}, t);
+const ext = (href, t) => /^https?:\/\//i.test(href) ? h("a", {href, target: "_blank", rel: "noopener noreferrer"}, t) : h("span", {}, t);
 const abs = id => `https://arxiv.org/abs/${id}`;
 function unreadKnown(d) {
   if (d.known_unread) return d.known_unread;
@@ -165,7 +169,7 @@ function unreadKnown(d) {
 function checkText(f) {
   const ok = x => ["exact", "near"].includes(x), s = f.snap;
   if (!f.quotes_ok) return !ok(f.oq) ? "The quote was not found in the other paper." : "The quote was not found in your text.";
-  if (!s) return "Not checked.";
+  if (!s) return "Both quotes are in the texts, but Snap did not answer. Not checked.";
   if (!f.confirmed) return s.source === "target" ? "The other quote only repeats the claim." : s.source === "rejected" ? "The other paper argues against the quoted view." : `Snap disagrees: ${s.relation}, ${pct(s.probs[s.relation] || 0)}.`;
   return `${f.oq === "exact" && f.tq === "exact" ? "Both quotes match word for word" : "Both quotes are in the texts"}. Snap: ${s.relation}, ${pct(s.probs[s.relation] || 0)}.`;
 }
@@ -211,6 +215,7 @@ function render(d, saved) {
     h("p", {class: "run"}, [saved ? "Saved run" : null, d.mode === "both" ? calm(d.target.title) : null, plural(d.claims.length, "claim"), `${st.papers} papers read in one request`, millions(st.prompt_tokens || 0), total ? fmtTime(total) : null, `$${(st.cost || 0).toFixed(2)}`].filter(Boolean).join(" · "), d.target.url ? [" · ", ext(d.target.url, "Source")] : null),
     h("div", {class: "strip"}, d.papers.map((p, n) => { const x = byPaper.get(p.arxiv);
       return x ? h("button", {class: isUnsure(x.f) ? "unsure-c" : x.f.final, style: `--i:${n}`, title: p.title, "aria-label": `${isUnsure(x.f) ? MAY[x.f.final] : REL[x.f.final][0]}: ${p.title}`, onclick: () => go(x.i)}) : h("i", {style: `--i:${n}`, title: p.title}); })),
+    st.unchecked ? h("p", {class: "run"}, `Snap did not answer for ${plural(st.unchecked, "finding")}. See “Not counted” at the end.`) : null,
     h("div", {class: "counts"}, buttons),
     groups.filter(g => g.fs.length).map(({c, fs}) => { const n = d.papers.filter(p => (p.claims || []).includes(c.id)).length;
       return h("section", {class: "claim"}, h("h2", {}, c.claim, n ? h("small", {}, `${n} papers searched`) : null), h("div", {}, fs.map(x => finding(x.f, x.i, whose)))); }),

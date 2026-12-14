@@ -7,7 +7,7 @@
 <meta name="description" content="Contra finds papers for and against the claims in your paper, article or transcript, with exact quotes.">
 <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/stix-two-text-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 </head>
 <body data-view="home">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -40,7 +40,8 @@
       <svg viewBox="0 0 96 46" aria-hidden="true"><path d="M93 5C82 31 51 43 7 29M19 21Q12 26 6 29Q13 34 17 42"/></svg></p>
     <p id="err" role="alert"></p>
   </form>
-  <p class="examples">See an example: <button class="text ex" data-src="examples/einstein.json">a paper</button> <button class="text ex" data-src="examples/lecun.json">a podcast</button> <button class="text ex" data-src="examples/cot.json">a claim</button></p>
+  <p class="examples"><span>No key? See an example</span>
+    <button class="text ex" data-src="examples/einstein.json">a paper by Einstein</button> <button class="text ex" data-src="examples/lecun.json">a podcast with LeCun</button> <button class="text ex" data-src="examples/cot.json">a claim about AI</button></p>
 </main>
 
 <section id="work" aria-live="off">
@@ -55,8 +56,8 @@
 
 <main id="results"></main>
 
-<footer>Runs in your browser with <a href="https://subq.ai">SubQ</a>, <a href="https://openalex.org">OpenAlex</a> and <a href="https://arxiv.org">arXiv</a>. Thank you to arXiv for use of its open access interoperability. #BuiltWithSavant</footer>
-<script src="core.js?v=62"></script>
-<script type="module" src="app.js?v=62"></script>
+<footer>Runs in your browser with <a href="https://subq.ai">SubQ</a>, <a href="https://openalex.org">OpenAlex</a> and <a href="https://arxiv.org">arXiv</a>. Thank you to arXiv for use of its open access interoperability. <a href="https://github.com/alpcakin/contra#your-data">Code and your data</a>. #BuiltWithSavant</footer>
+<script src="core.js?v=63"></script>
+<script type="module" src="app.js?v=63"></script>
 </body>
 </html>
