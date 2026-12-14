@@ -73,7 +73,7 @@ Open the page, add a file or write a claim, and paste your own [SubQ](https://su
 **Your data:** Contra has no server. Your key and your text go from your browser to `api.subq.ai` only.
 The search queries go to OpenAlex (or Semantic Scholar), and the papers come from arXiv.
 Contra keeps your keys in your browser only if you select "Remember".
-The file `web/_headers` tells the browser to block requests to all other sites (Cloudflare Pages reads this file).
+The file `web/_headers` tells the browser to block requests to all other sites (Cloudflare reads this file).
 
 ## Run it on your computer
 

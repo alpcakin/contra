@@ -1,0 +1,6 @@
+{
+  // Cloudflare serves the folder web/ as it is. There is no server code and no build step.
+  "name": "contra",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web" }
+}
