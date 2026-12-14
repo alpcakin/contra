@@ -17,10 +17,12 @@ function wrap(c, text, width, max = 99) {
   if (line && out.length < max) out.push(line);
   return out;
 }
+// A short claim fills the page in large letters. It has one page only, so the reader does not turn it.
+export const isShort = doc => !!doc && (doc.note || (!doc.title && (doc.text || "").length < 700));
 // doc: {title, text, kind: 0 title page, 1 figure, 2 table, 3 text, note: true for the user's own sheet}
 export function drawPage(cv, doc, seed = 7) {
   const W = cv.width, H = cv.height, c = cv.getContext("2d"), u = W / 448, r = rng(seed * 7919 + 13);
-  const big = doc.note || (!doc.title && (doc.text || "").length < 700);   // a short claim fills the page in large letters
+  const big = isShort(doc);
   c.fillStyle = doc.note ? "#fff0bd" : PAPER; c.fillRect(0, 0, W, H);
   c.fillStyle = INK; c.textBaseline = "alphabetic";
   const m = 40 * u; let y = 52 * u; const lines = [];
@@ -190,11 +192,13 @@ export class Reader {
     this.lens = document.createElement("div"); this.lens.className = "lens"; this.lens.append(this.zoom);
     root.replaceChildren(this.under, this.top, this.lens);
   }
-  show(docs) { this.docs = docs; this.n = 0; if (this.on && !this.top.style.transform) this.setUnder(); }
+  show(docs) { this.docs = docs; this.n = 0; if (this.on && !this.top.style.transform) this.setUnder(); if (this.resting) this.rest(false); }
+  // nothing new to read: the lens goes away and the page stays, until show() brings other pages
+  rest(on) { this.resting = on; this.lens.classList.toggle("rest", on); if (!on) this.t0 = performance.now() - this.path.length * 1050; }
   add(doc) { this.docs.push(doc); }
   next() { const d = this.docs.length ? this.docs[this.n++ % this.docs.length] : idleDoc(this.n++); return d; }
   start(doc) {
-    if (doc) this.docs = [doc]; this.n = 0; if (this.on) return; this.on = true;
+    if (doc) this.docs = [doc]; this.n = 0; if (this.on) return; this.on = true; this.resting = false; this.lens.classList.remove("rest");
     this.lines = drawPage(this.top, this.next(), 5); this.setUnder(); this.t0 = performance.now(); this.from = [.5, .5]; this.plan();
     const loop = now => { if (!this.on) return; this.tick(Math.max(0, now - this.t0) / 1000); requestAnimationFrame(loop); };
     if (CALM) this.tick(1); else requestAnimationFrame(loop);
@@ -206,10 +210,13 @@ export class Reader {
     const W = this.top.width, H = this.top.height, S = 1.05, scan = this.path.length * S, ease = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
     let p;
     if (t < scan) {
-      const i = Math.floor(t / S), k = (t % S) / S, l = this.path[i], prev = i ? this.path[i - 1] : null;
+      const i = Math.min(this.path.length - 1, Math.floor(t / S)), k = (t % S) / S, l = this.path[i], prev = i ? this.path[i - 1] : null;
       const a = [l.x + l.w * .08, l.y - l.h * .3], b = [l.x + l.w * .95, l.y - l.h * .3], s = prev ? [prev.x + prev.w * .95, prev.y - prev.h * .3] : this.from.map((v, j) => v * [W, H][j]);
       p = k < .28 ? s.map((v, j) => v + (a[j] - v) * ease(k / .28)) : a.map((v, j) => v + (b[j] - v) * ease((k - .28) / .72));
       this.at = p;
+    } else if (this.resting || (this.docs.length === 1 && isShort(this.docs[0]))) {
+      if (!this.resting) this.rest(true);
+      return;
     } else {
       const k = Math.min(1, (t - scan) / .7); p = this.at; this.top.style.transform = `rotateY(${-168 * ease(k)}deg)`; this.top.style.opacity = k > .55 ? 1 - (k - .55) / .45 : 1;
       if (k >= 1) {

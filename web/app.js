@@ -1,5 +1,5 @@
 // Contra page: input, progress, results. The pipeline is in core.js (window.Contra), the flying pages are in paper.js.
-import {Sky, Reader, CALM} from "./paper.js?v=55";
+import {Sky, Reader, CALM, isShort} from "./paper.js?v=57";
 
 let pdfjs = null;
 async function pdfToText(buf) {
@@ -74,7 +74,7 @@ function stage(name, i) {
   const step = STEP_OF[name] || name, at = STEPS.findIndex(s => s[0] === step);
   if (at < 0) return;
   if (step !== current) { current = step; $("steps").replaceChildren(...STEPS.map(([, l], k) => h("li", {class: k < at ? "done" : k === at ? "on" : ""}, l))); $("sub").textContent = ""; }
-  if (i.claims) showClaims(i.claims);
+  if (i.claims) { claimList = i.claims; if (papersSeen || !isShort(reader.docs[0])) showClaims(claimList); }   // a short claim is already on the page
   const set = (a, b) => { if ($("now").textContent !== a) $("now").textContent = a; if (b != null) $("sub").textContent = b; };
   if (name === "read" || name === "claims") set("Finding the claims");
   if (name === "scope") set(i.kept != null ? `Found ${plural(i.kept, "claim")}` : `Checking ${plural(i.total, "claim")}`);
@@ -85,7 +85,7 @@ function stage(name, i) {
 }
 const log = m => { $("log").textContent += `${new Date().toLocaleTimeString()}  ${m}\n`; if (/rate limit|retrying|trying again/i.test(m)) $("sub").textContent = m.split(". ").slice(0, 2).join(". "); };
 // The claims that Contra searches for, one after another, while the user waits.
-let claimTimer = 0;
+let claimTimer = 0, claimList = [];
 function showClaims(list) {
   clearInterval(claimTimer); const el = $("claim"); let n = 0;
   const next = () => { el.replaceChildren(h("mark", {}, list[n++ % list.length])); };
@@ -94,17 +94,19 @@ function showClaims(list) {
 let papersSeen = 0;
 function onPaper(p) {
   sky.addPaper(p); if (current === "fetch") $("sub").textContent = p.title;
-  if (!papersSeen++) reader.show([{...p, kind: 0}]); else if (papersSeen < 60) reader.add({...p, kind: 0});
+  if (!papersSeen++) { reader.show([{...p, kind: 0}]); if (!$("claim").firstChild) showClaims(claimList); } else if (papersSeen < 60) reader.add({...p, kind: 0});
 }
 async function leave(sheetText, title) {      // the sheet flies into the background, then the reader starts
-  busy = true; showClaims([]); papersSeen = 0; current = null; $("log").textContent = ""; $("now").textContent = ""; $("sub").textContent = "";
+  busy = true; showClaims([]); claimList = []; papersSeen = 0; current = null; $("log").textContent = ""; $("now").textContent = ""; $("sub").textContent = "";
   sky.send($("sheet").getBoundingClientRect(), sheetText); $("home").classList.add("leaving");
   await wait(CALM ? 0 : 750);
   view("work"); $("home").classList.remove("leaving");
   reader.start(title ? {title, text: "", kind: 0} : {title: "", text: sheetText, kind: 3});
 }
-function home(message) { busy = false; showClaims([]); reader.stop(); sky.set("idle"); view("home"); fail(message); }
-function finish(data, saved) { busy = false; showClaims([]); reader.stop(); sky.set("done"); render(data, saved); view("results"); }
+// The last result stays in this browser tab, so a reload does not lose a paid run. It goes away with the tab.
+const keepTab = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { console.warn("Not kept:", e.message); } };
+function home(message) { busy = false; keepTab("contra_last"); keepTab("contra_run"); showClaims([]); reader.stop(); sky.set("idle"); view("home"); fail(message); }
+function finish(data, saved) { busy = false; keepTab("contra_run"); if (!saved) keepTab("contra_last", JSON.stringify(data)); showClaims([]); reader.stop(); sky.set("done"); render(data, saved); view("results"); }
 
 $("form").onsubmit = async e => {
   e.preventDefault(); if (busy) return; fail();
@@ -115,6 +117,7 @@ $("form").onsubmit = async e => {
   const keep = $("remember").checked;
   for (const [n, el] of [["contra_key", key], ["contra_oakey", oakey]]) keep && el.value.trim() ? localStorage.setItem(n, el.value.trim()) : localStorage.removeItem(n);
   $("skip").hidden = true; $("logbox").hidden = false;
+  keepTab("contra_last"); keepTab("contra_run", JSON.stringify({text: text.value, file: file ? file.name : null}));
   let own = !!inp.pdf;   // the first PDF that the pipeline opens is the user's: the reader shows its text
   const toText = async buf => { const mine = own; own = false; const t = await pdfToText(buf); if (mine) reader.show([{title: "", text: t.slice(0, 9000), kind: 3}]); return t; };
   await leave([text.value.trim(), file && (file.text || file.name)].filter(Boolean).join("\n\n").slice(0, 3000), file ? file.name.replace(/\.\w+$/, "") : "");
@@ -122,14 +125,14 @@ $("form").onsubmit = async e => {
     finish(await C.run({...inp, key: key.value.trim(), oaKey: oakey.value.trim(), n: "auto", pdfToText: toText, log, stage, onPaper}), false);
   } catch (err) { console.error(err); home(err.message); }
 };
-addEventListener("beforeunload", e => { if (busy && $("skip").hidden) e.preventDefault(); });
+addEventListener("beforeunload", e => { if (busy && $("skip").hidden) { e.preventDefault(); e.returnValue = true; } });
 $("again").onclick = () => { text.value = ""; setFile(null); home(); };
 $("brand").onclick = e => { e.preventDefault(); if (!busy) home(); };
 
 // A saved run: the same steps in a few seconds, with the numbers of the real run. No API call.
 document.querySelectorAll(".ex").forEach(b => b.onclick = async () => {
   if (busy) return; fail(); busy = true;
-  let d; try { const r = await fetch(b.dataset.src + "?v=55"); if (!r.ok) throw 0; d = await r.json(); } catch (e) { busy = false; return fail("The example did not load."); }
+  let d; try { const r = await fetch(b.dataset.src + "?v=57"); if (!r.ok) throw 0; d = await r.json(); } catch (e) { busy = false; return fail("The example did not load."); }
   let skip = false; const pause = async ms => { for (let t = 0; t < ms && !skip; t += 50) await wait(50); };
   $("skip").hidden = false; $("skip").onclick = () => { skip = true; }; $("logbox").hidden = true;
   await leave(d.target.text || d.claims.map(c => c.quote).join(" "), d.target.text ? "" : d.target.title);
@@ -223,3 +226,10 @@ function render(d, saved) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }), {threshold: .4});
   root.querySelectorAll(".find").forEach(e => seen.observe(e));
 }
+
+// ------------------------------------------------------------------ after a reload: the last result, or a note that the search stopped
+try {
+  const last = sessionStorage.getItem("contra_last"), run = JSON.parse(sessionStorage.getItem("contra_run") || "null");
+  if (last) finish(JSON.parse(last), false);
+  else if (run) { home(`The page was reloaded, so the search stopped. ${run.file ? `Add “${run.file}” again and start` : "Start"} a new search.`); text.value = run.text; }
+} catch (e) { home(); }

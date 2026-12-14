@@ -2,5 +2,8 @@
   // Cloudflare serves the folder web/ as it is. There is no server code and no build step.
   "name": "contra",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./web" }
+  "assets": { "directory": "./web" },
+  // The only public address is https://contra.alpcakin.com (set in the Cloudflare dashboard).
+  "workers_dev": false,
+  "preview_urls": false
 }

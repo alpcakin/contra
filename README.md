@@ -2,6 +2,8 @@
 
 **Papers for and against your claims.**
 
+**Open it: [contra.alpcakin.com](https://contra.alpcakin.com)**
+
 Give Contra a paper, an article or the transcript of a podcast. You can also write a claim yourself.
 Contra finds the claims, looks for related arXiv papers, and **SubQ Savant reads up to 160 full papers in one request**.
 You get the papers that contradict, limit or support each claim, with the exact quote.
@@ -62,7 +64,7 @@ These papers are famous, so Savant possibly knew them from its training. The quo
 
 ## Use it
 
-Open the page, add a file or write a claim, and paste your own [SubQ](https://subq.ai) API key.
+Open [contra.alpcakin.com](https://contra.alpcakin.com), add a file or write a claim, and paste your own [SubQ](https://subq.ai) API key.
 
 - **Files:** PDF, Word (.docx), text, Markdown, and subtitles (.srt, .vtt). You can also paste a YouTube transcript. Contra removes the timestamps.
 - **Cost:** about $0.15 to $0.30 for one run, at SubQ list prices.
@@ -73,6 +75,7 @@ Open the page, add a file or write a claim, and paste your own [SubQ](https://su
 **Your data:** Contra has no server. Your key and your text go from your browser to `api.subq.ai` only.
 The search queries go to OpenAlex (or Semantic Scholar), and the papers come from arXiv.
 Contra keeps your keys in your browser only if you select "Remember".
+The last result stays in the browser tab until you start a new search or close the tab.
 The file `web/_headers` tells the browser to block requests to all other sites (Cloudflare reads this file).
 
 ## Run it on your computer
