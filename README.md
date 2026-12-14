@@ -49,15 +49,13 @@ The counts include the findings under "worth a look" (2, 10 and 5).
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 30, "rankSpacing": 32}}}%%
 flowchart TD
-    IN["Your paper, article, transcript or claim"] --> C["<b>Savant</b><br/>lists the claims and writes the search queries"]
-    C --> S["<b>Snap</b><br/>keeps the claims that other research can test"]
-    S --> O["<b>OpenAlex</b><br/>finds arXiv papers for each claim"]
-    O --> A["<b>arXiv</b><br/>gives 80 to 160 full papers"]
+    IN["Your paper, article, transcript or claim"] --> C["<b>Savant</b> lists the claims, <b>Snap</b> keeps the testable ones"]
+    C --> A["<b>OpenAlex</b> finds papers, <b>arXiv</b> gives 80 to 160 full texts"]
     A --> R["<b>Savant reads ALL papers and your text in ONE request</b><br/>1.5 to 2.5 million tokens"]
-    IN -.->|full text| R
-    R --> Q{"<b>Code</b><br/>Is the quote really<br/>in that paper?"}
-    Q -->|yes| V{"<b>Snap</b><br/>Does the quote really<br/>say this about the claim?"}
+    R --> Q["<b>Code:</b> is the quote really in that paper?"]
+    Q -->|yes| V["<b>Snap:</b> does the quote really say this?"]
     Q -->|no| N["Not counted"]
     V -->|no| N
     V -->|"yes, 60% or more"| OK["Contradicts, limits or supports"]
